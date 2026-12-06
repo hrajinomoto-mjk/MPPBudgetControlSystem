@@ -288,6 +288,8 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'landing.navAsv': 'Standar ASV',
     'landing.navFaq': 'FAQ',
     'landing.enterPortal': 'Masuk Portal',
+    'common.share': 'Bagikan',
+    'landing.shareCta': 'Bagikan & QR Code',
 
     // Logout Modal
     'logout.title': 'Konfirmasi Keluar Sesi',
@@ -569,6 +571,8 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'landing.navAsv': 'ASV Standards',
     'landing.navFaq': 'FAQ',
     'landing.enterPortal': 'Enter Portal',
+    'common.share': 'Share',
+    'landing.shareCta': 'Share & QR Code',
 
     // Logout Modal
     'logout.title': 'Confirm Sign Out',

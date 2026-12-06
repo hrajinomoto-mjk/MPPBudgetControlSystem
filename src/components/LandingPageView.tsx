@@ -24,6 +24,7 @@ import {
   Cpu,
   ShieldAlert,
   PackageCheck,
+  Share2,
 } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -205,12 +206,14 @@ function computeTelemetryData(): TelemetryData {
 
 interface LandingPageViewProps {
   onNavigateToLogin: () => void;
+  onOpenShare?: () => void;
   isDark: boolean;
   onToggleTheme: () => void;
 }
 
 export const LandingPageView: React.FC<LandingPageViewProps> = ({
   onNavigateToLogin,
+  onOpenShare,
   isDark,
   onToggleTheme,
 }) => {
@@ -346,14 +349,14 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
     <div className="min-h-screen overflow-x-clip mpcs-canvas text-slate-900 dark:text-slate-100 font-sans transition-colors duration-300">
       {/* 1. Header / Navigation Bar */}
       <header className="sticky top-0 z-40 mpcs-header backdrop-blur-md border-b transition-colors">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-4">
           {/* Logo & Brand */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0">
-            <div className="bg-white p-1.5 rounded-xl shadow-xs border border-slate-200 flex items-center justify-center">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0 min-w-0">
+            <div className="bg-white p-1 sm:p-1.5 rounded-xl shadow-xs border border-slate-200 flex items-center justify-center">
               <img
                 src="https://upload.wikimedia.org/wikipedia/commons/0/01/Ajinomoto_Group_Global_Brand_logo.png"
                 alt="Ajinomoto Logo"
-                className="h-7 object-contain"
+                className="h-6 sm:h-7 object-contain"
               />
             </div>
             <div>
@@ -410,18 +413,32 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
             </button>
           </nav>
 
-          {/* Actions, Language Switcher, Theme Picker & Login Button */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {/* Actions, Language Switcher, Theme Picker, Share & Login Button */}
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             <LanguageSwitcher variant="compact" />
             <ThemeToggle isDark={isDark} onToggle={onToggleTheme} variant="picker" />
+
+            {onOpenShare && (
+              <button
+                type="button"
+                onClick={onOpenShare}
+                title={t('navbar.shareTooltip')}
+                aria-label={t('navbar.shareTooltip')}
+                data-no-translate="true"
+                className="flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-1.5 text-slate-700 dark:text-slate-200 hover:text-[var(--mpcs-accent)] bg-slate-100/90 dark:bg-slate-800/80 hover:bg-slate-200/80 dark:hover:bg-slate-800 rounded-xl border border-slate-200/80 dark:border-slate-700/80 transition-all cursor-pointer shrink-0 text-xs font-semibold"
+              >
+                <Share2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                <span className="hidden xl:inline whitespace-nowrap">{t('common.share')}</span>
+              </button>
+            )}
 
             <button
               type="button"
               onClick={onNavigateToLogin}
-              className="px-2.5 sm:px-4 py-1.5 sm:py-2 mpcs-accent-gradient text-white rounded-xl text-[11px] sm:text-xs font-bold transition-all flex items-center gap-1 sm:gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
+              className="px-2 sm:px-4 py-1.5 sm:py-2 mpcs-accent-gradient text-white rounded-xl text-[11px] sm:text-xs font-bold transition-all flex items-center gap-1 sm:gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
             >
               <span>{t('landing.enterPortal')}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5 hidden min-[360px]:inline-block" />
             </button>
           </div>
         </div>
@@ -481,25 +498,37 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
               </div>
 
               {/* CTA Button */}
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3 pt-2">
                 <button
                   type="button"
                   onClick={onNavigateToLogin}
-                  className="px-6 py-3.5 mpcs-accent-gradient text-white rounded-2xl text-sm font-bold transition-all flex items-center gap-2 cursor-pointer"
+                  className="w-full sm:w-auto px-5 sm:px-6 py-3 sm:py-3.5 mpcs-accent-gradient text-white rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <Lock className="w-4 h-4" />
+                  <Lock className="w-4 h-4 shrink-0" />
                   <span>Masuk ke Portal MPCS</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => scrollToSection('workflow')}
-                  className="px-5 py-3.5 bg-white dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-sm font-bold text-slate-800 dark:text-slate-200 transition-all flex items-center gap-2 shadow-xs cursor-pointer"
+                  className="w-full sm:w-auto px-4 sm:px-5 py-3 sm:py-3.5 bg-white dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer"
                 >
                   <span>Pelajari Alur Kerja SOP</span>
-                  <ChevronDown className="w-4 h-4 text-slate-400" />
+                  <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
                 </button>
+
+                {onOpenShare && (
+                  <button
+                    type="button"
+                    onClick={onOpenShare}
+                    data-no-translate="true"
+                    className="w-full sm:w-auto px-4 sm:px-5 py-3 sm:py-3.5 bg-white dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer"
+                  >
+                    <Share2 className="w-4 h-4 mpcs-accent-text shrink-0" />
+                    <span>{t('landing.shareCta')}</span>
+                  </button>
+                )}
               </div>
 
               {/* Trust & Security note */}
@@ -976,7 +1005,18 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+              {onOpenShare && (
+                <button
+                  type="button"
+                  onClick={onOpenShare}
+                  data-no-translate="true"
+                  className="px-3.5 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Share2 className="w-3.5 h-3.5 mpcs-accent-text shrink-0" />
+                  <span>{t('common.share')}</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={onNavigateToLogin}

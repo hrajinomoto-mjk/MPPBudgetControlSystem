@@ -1367,6 +1367,8 @@ export const App: React.FC = () => {
   const unreadCount = notifications.filter((n) => !n.read).length;
   const pendingApprovalsCount = approvals.filter((a) => a.status === 'PENDING').length;
 
+  const currentCalMonth = selectedFiscalMonth === 'ALL' ? 4 : fiscalToCalendarMonth(selectedFiscalMonth);
+
   // Render Login or Landing View if not authenticated
   if (!user) {
     if (publicPage === 'landing') {
@@ -1374,8 +1376,18 @@ export const App: React.FC = () => {
         <>
           <LandingPageView
             onNavigateToLogin={() => setPublicPage('login')}
+            onOpenShare={() => setIsShareModalOpen(true)}
             isDark={isDark}
             onToggleTheme={handleToggleTheme}
+          />
+          <ShareModal
+            isOpen={isShareModalOpen}
+            onClose={() => setIsShareModalOpen(false)}
+            items={dashboardItems}
+            bulan={currentCalMonth}
+            tahun={selectedYear}
+            currentFiscalMonth={selectedFiscalMonth}
+            currentYear={selectedYear}
           />
           <ToastContainer toasts={toasts} onDismiss={dismissToast} />
           <AlertModal options={alertModalOptions} onClose={closeAlert} />
@@ -1392,10 +1404,20 @@ export const App: React.FC = () => {
         <LoginView
           onLogin={handleLogin}
           onNavigateToLanding={() => setPublicPage('landing')}
+          onOpenShare={() => setIsShareModalOpen(true)}
           isDark={isDark}
           onToggleTheme={handleToggleTheme}
           sessionExitNotice={sessionExitNotice}
           onDismissSessionNotice={() => setSessionExitNotice(null)}
+        />
+        <ShareModal
+          isOpen={isShareModalOpen}
+          onClose={() => setIsShareModalOpen(false)}
+          items={dashboardItems}
+          bulan={currentCalMonth}
+          tahun={selectedYear}
+          currentFiscalMonth={selectedFiscalMonth}
+          currentYear={selectedYear}
         />
         <ToastContainer toasts={toasts} onDismiss={dismissToast} />
         <AlertModal options={alertModalOptions} onClose={closeAlert} />
@@ -1407,8 +1429,6 @@ export const App: React.FC = () => {
       </>
     );
   }
-
-  const currentCalMonth = selectedFiscalMonth === 'ALL' ? 4 : fiscalToCalendarMonth(selectedFiscalMonth);
 
   return (
     <div className="min-h-screen overflow-x-clip mpcs-canvas text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">

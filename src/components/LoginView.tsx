@@ -18,6 +18,7 @@ import {
   Shield,
   HelpCircle,
   X,
+  Share2,
 } from 'lucide-react';
 import { getStoredUsers } from '../utils/storage';
 import { User } from '../types';
@@ -29,6 +30,7 @@ import { usePreferences } from '../contexts/AppPreferencesContext';
 interface LoginViewProps {
   onLogin: (user: User) => void;
   onNavigateToLanding?: () => void;
+  onOpenShare?: () => void;
   isDark: boolean;
   onToggleTheme?: () => void;
   sessionExitNotice?: SessionExitNotice | null;
@@ -38,6 +40,7 @@ interface LoginViewProps {
 export const LoginView: React.FC<LoginViewProps> = ({
   onLogin,
   onNavigateToLanding,
+  onOpenShare,
   isDark,
   onToggleTheme,
   sessionExitNotice,
@@ -120,7 +123,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 dark:bg-[#070b14] flex flex-col lg:flex-row font-sans text-slate-100 transition-colors duration-300">
+    <div className="min-h-screen overflow-x-clip bg-slate-900 dark:bg-[#070b14] flex flex-col lg:flex-row font-sans text-slate-100 transition-colors duration-300">
       {/* 1. Left Showcase Column (Desktop Visual & Corporate Branding) */}
       <div className="lg:w-5/12 xl:w-1/2 relative mpcs-hero-gradient p-5 sm:p-10 lg:p-12 flex flex-col justify-between overflow-hidden border-b lg:border-b-0 lg:border-r border-white/10">
         {/* Ambient Glows */}
@@ -130,26 +133,41 @@ export const LoginView: React.FC<LoginViewProps> = ({
         {/* Top Branding */}
         <div className="relative z-10 space-y-5 sm:space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex items-center gap-2 sm:gap-3 bg-white py-2 px-3 sm:py-2.5 sm:px-4 rounded-2xl shadow-xl">
+            <div className="inline-flex items-center gap-1.5 sm:gap-3 bg-white py-1.5 px-2.5 sm:py-2.5 sm:px-4 rounded-2xl shadow-xl min-w-0">
               <img
                 src="https://upload.wikimedia.org/wikipedia/commons/0/01/Ajinomoto_Group_Global_Brand_logo.png"
                 alt="Ajinomoto Logo"
-                className="h-6 sm:h-8 object-contain"
+                className="h-5 sm:h-8 object-contain shrink-0"
               />
-              <div className="h-4 sm:h-5 w-px bg-slate-200" />
-              <span className="text-[11px] sm:text-xs font-black text-slate-900 tracking-tight">MOJOKERTO FACTORY</span>
+              <div className="h-4 sm:h-5 w-px bg-slate-200 shrink-0" />
+              <span className="text-[10px] sm:text-xs font-black text-slate-900 tracking-tight whitespace-nowrap">MOJOKERTO FACTORY</span>
             </div>
 
-            {onNavigateToLanding && (
-              <button
-                type="button"
-                onClick={onNavigateToLanding}
-                className="inline-flex lg:hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/30 hover:bg-black/40 text-white text-xs font-bold border border-white/20 transition-all"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>{t('login.backHome')}</span>
-              </button>
-            )}
+            <div className="flex lg:hidden items-center gap-1.5 shrink-0">
+              {onOpenShare && (
+                <button
+                  type="button"
+                  onClick={onOpenShare}
+                  title={t('navbar.shareTooltip')}
+                  aria-label={t('navbar.shareTooltip')}
+                  data-no-translate="true"
+                  className="inline-flex items-center justify-center p-1.5 rounded-xl bg-black/30 hover:bg-black/40 text-white border border-white/20 transition-all cursor-pointer"
+                >
+                  <Share2 className="w-3.5 h-3.5" />
+                </button>
+              )}
+
+              {onNavigateToLanding && (
+                <button
+                  type="button"
+                  onClick={onNavigateToLanding}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-black/30 hover:bg-black/40 text-white text-xs font-bold border border-white/20 transition-all cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>{t('login.backHome')}</span>
+                </button>
+              )}
+            </div>
           </div>
 
           <div className="space-y-3 pt-4">
@@ -218,21 +236,35 @@ export const LoginView: React.FC<LoginViewProps> = ({
       {/* 2. Right Form Column (Clean, Secure Enterprise Auth) */}
       <div className="lg:w-7/12 xl:w-1/2 flex-1 p-5 sm:p-10 lg:p-14 flex flex-col justify-between relative bg-slate-900 dark:bg-[#070b14] overflow-y-auto">
         {/* Top Navbar in Form Column */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-4">
+        <div className="flex items-center justify-between gap-2 pb-4">
           {onNavigateToLanding ? (
             <button
               type="button"
               onClick={onNavigateToLanding}
-              className="inline-flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-white transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 sm:gap-2 text-xs font-bold text-slate-300 hover:text-white transition-colors cursor-pointer min-w-0"
             >
-              <ArrowLeft className="w-4 h-4" />
-              <span>{t('login.backLanding')}</span>
+              <ArrowLeft className="w-4 h-4 shrink-0" />
+              <span className="hidden sm:inline truncate">{t('login.backLanding')}</span>
+              <span className="sm:hidden truncate">{t('login.backHome')}</span>
             </button>
           ) : (
             <div />
           )}
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {onOpenShare && (
+              <button
+                type="button"
+                onClick={onOpenShare}
+                title={t('navbar.shareTooltip')}
+                aria-label={t('navbar.shareTooltip')}
+                data-no-translate="true"
+                className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-xl border bg-slate-800/90 hover:bg-slate-700 border-slate-700 text-slate-200 hover:text-white text-xs font-semibold transition-all cursor-pointer shrink-0"
+              >
+                <Share2 className="w-3.5 h-3.5 mpcs-accent-text shrink-0" />
+                <span className="hidden sm:inline whitespace-nowrap">{t('common.share')}</span>
+              </button>
+            )}
             <LanguageSwitcher variant="dark-surface" />
             {onToggleTheme && (
               <ThemeToggle isDark={isDark} onToggle={onToggleTheme} variant="picker" darkSurface />

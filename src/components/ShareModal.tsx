@@ -15,6 +15,7 @@ import {
 import { DashboardItem } from '../types';
 import { getDashboardData } from '../utils/storage';
 import { fiscalToCalendarMonth } from '../utils/fiscal';
+import { usePreferences } from '../contexts/AppPreferencesContext';
 
 interface ShareModalProps {
   isOpen: boolean;
@@ -35,6 +36,8 @@ export const ShareModal: React.FC<ShareModalProps> = ({
   currentFiscalMonth,
   currentYear,
 }) => {
+  const { language } = usePreferences();
+  const en = language === 'en';
   const [activeTab, setActiveTab] = useState<'link' | 'summary'>('link');
   const [copiedLink, setCopiedLink] = useState(false);
   const [copiedText, setCopiedText] = useState(false);
@@ -85,7 +88,19 @@ export const ShareModal: React.FC<ShareModalProps> = ({
   const status =
     Number(pct) > 100 ? 'OVER CAPACITY' : Number(pct) < 90 ? 'UNDER CAPACITY' : 'OPTIMAL';
 
-  const shareText = `*MANPOWER EXECUTIVE SUMMARY — PT AJINOMOTO INDONESIA - PT AJINEX INTERNATIONAL, MOJOKERTO FACTORY*
+  const shareText = en
+    ? `*MANPOWER EXECUTIVE SUMMARY — PT AJINOMOTO INDONESIA - PT AJINEX INTERNATIONAL, MOJOKERTO FACTORY*
+*Mojokerto Factory — HR Development*
+Period: Month ${resolvedBulan} / Year ${resolvedTahun}
+
+• Total Budget (Plan): ${totalPlan.toLocaleString()} HC
+• Total Actual (Realization): ${totalActual.toLocaleString()} HC
+• Variance (Gap): ${gap > 0 ? '+' : ''}${gap.toLocaleString()} HC
+• Achievement: ${pct}% (${status})
+
+App Link: ${liveUrl}
+Processed in real-time via Manpower Control System (MPCS).`
+    : `*MANPOWER EXECUTIVE SUMMARY — PT AJINOMOTO INDONESIA - PT AJINEX INTERNATIONAL, MOJOKERTO FACTORY*
 *Mojokerto Factory — HR Development*
 Periode: Bulan ${resolvedBulan} / Tahun ${resolvedTahun}
 
@@ -134,20 +149,23 @@ Diproses secara real-time melalui Manpower Control System (MPCS).`;
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/60 backdrop-blur-xs animate-in fade-in duration-150">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/60 backdrop-blur-xs animate-in fade-in duration-150"
+      data-no-translate="true"
+    >
       <div className="w-full max-w-lg bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92dvh]">
         {/* Header */}
         <div className="flex items-center justify-between gap-2 p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 flex-shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="p-2 rounded-xl bg-red-50 dark:bg-red-950 text-red-600 dark:text-red-400 shrink-0">
+            <div className="p-2 rounded-xl mpcs-accent-soft border shrink-0">
               <Share2 className="w-5 h-5" />
             </div>
             <div className="min-w-0">
               <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
-                Akses & Bagikan ke Device Lain
+                {en ? 'Access & Share to Another Device' : 'Akses & Bagikan ke Device Lain'}
               </h3>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                Tautan Online, QR Code, dan Ringkasan Manpower
+              <p className="text-[11px] text-slate-500 dark:text-slate-300 truncate">
+                {en ? 'Live Web Link, QR Code, and Manpower Summary' : 'Tautan Online, QR Code, dan Ringkasan Manpower'}
               </p>
             </div>
           </div>
@@ -155,6 +173,7 @@ Diproses secara real-time melalui Manpower Control System (MPCS).`;
             type="button"
             onClick={onClose}
             className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 cursor-pointer"
+            aria-label={en ? 'Close' : 'Tutup'}
           >
             <X className="w-4 h-4" />
           </button>
@@ -165,26 +184,26 @@ Diproses secara real-time melalui Manpower Control System (MPCS).`;
           <button
             type="button"
             onClick={() => setActiveTab('link')}
-            className={`flex-1 py-2 px-2.5 sm:px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+            className={`flex-1 py-2 px-2.5 sm:px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer min-w-0 ${
               activeTab === 'link'
-                ? 'bg-white dark:bg-slate-800 text-red-600 dark:text-red-400 shadow-sm border border-slate-200/80 dark:border-slate-700'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                ? 'bg-white dark:bg-slate-800 mpcs-accent-text shadow-sm border border-slate-200/80 dark:border-slate-700'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100'
             }`}
           >
             <QrCode className="w-4 h-4 shrink-0" />
-            <span className="truncate">Tautan Web & QR Code</span>
+            <span className="truncate">{en ? 'Web Link & QR Code' : 'Tautan Web & QR Code'}</span>
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('summary')}
-            className={`flex-1 py-2 px-2.5 sm:px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+            className={`flex-1 py-2 px-2.5 sm:px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer min-w-0 ${
               activeTab === 'summary'
-                ? 'bg-white dark:bg-slate-800 text-red-600 dark:text-red-400 shadow-sm border border-slate-200/80 dark:border-slate-700'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                ? 'bg-white dark:bg-slate-800 mpcs-accent-text shadow-sm border border-slate-200/80 dark:border-slate-700'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100'
             }`}
           >
             <FileText className="w-4 h-4 shrink-0" />
-            <span className="truncate">Teks Ringkasan Data</span>
+            <span className="truncate">{en ? 'Data Summary Text' : 'Teks Ringkasan Data'}</span>
           </button>
         </div>
 
@@ -202,35 +221,39 @@ Diproses secara real-time melalui Manpower Control System (MPCS).`;
                     loading="lazy"
                   />
                 </div>
-                <div className="space-y-2 text-center sm:text-left">
+                <div className="space-y-2 text-center sm:text-left min-w-0">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 text-[11px] font-bold border border-emerald-200 dark:border-emerald-800">
-                    <Smartphone className="w-3.5 h-3.5" />
-                    <span>Scan via Kamera HP / Tablet</span>
+                    <Smartphone className="w-3.5 h-3.5 shrink-0" />
+                    <span>{en ? 'Scan via Phone / Tablet Camera' : 'Scan via Kamera HP / Tablet'}</span>
                   </div>
-                  <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                    Buka Langsung di Smartphone atau Device Lain
+                  <h4 className="text-xs font-bold text-slate-800 dark:text-slate-100">
+                    {en ? 'Open Directly on Smartphone or Other Devices' : 'Buka Langsung di Smartphone atau Device Lain'}
                   </h4>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                    Arahkan kamera smartphone ke QR Code di samping untuk membuka seluruh sistem MPCS secara instan tanpa perlu instalasi aplikasi tambahan.
+                  <p className="text-[11px] text-slate-500 dark:text-slate-300 leading-relaxed">
+                    {en
+                      ? 'Point your smartphone camera at the QR Code to open the complete MPCS portal instantly without extra app installation.'
+                      : 'Arahkan kamera smartphone ke QR Code di samping untuk membuka seluruh sistem MPCS secara instan tanpa perlu instalasi aplikasi tambahan.'}
                   </p>
                 </div>
               </div>
 
               {/* URL Box */}
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center justify-between">
+                <label className="text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-between gap-2">
                   <span className="flex items-center gap-1.5">
-                    <Globe className="w-3.5 h-3.5 text-red-600" />
-                    Tautan Publik Live Web
+                    <Globe className="w-3.5 h-3.5 mpcs-accent-text shrink-0" />
+                    <span>{en ? 'Public Live Web Link' : 'Tautan Publik Live Web'}</span>
                   </span>
-                  <span className="text-[10px] text-slate-400">Siap Diakses Kapan Saja</span>
+                  <span className="text-[10px] text-slate-400 dark:text-slate-400 shrink-0">
+                    {en ? 'Accessible Anytime' : 'Siap Diakses Kapan Saja'}
+                  </span>
                 </label>
-                <div className="flex items-center gap-2 p-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <div className="flex items-center gap-2 p-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 min-w-0">
                   <input
                     type="text"
                     readOnly
                     value={liveUrl}
-                    className="w-full bg-transparent border-none text-xs font-mono text-slate-800 dark:text-slate-200 focus:outline-hidden select-all"
+                    className="min-w-0 flex-1 bg-transparent border-none text-xs font-mono text-slate-800 dark:text-slate-200 focus:outline-hidden select-all"
                   />
                   <button
                     type="button"
@@ -242,51 +265,75 @@ Diproses secara real-time melalui Manpower Control System (MPCS).`;
                     }`}
                   >
                     {copiedLink ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                    <span>{copiedLink ? 'Tersalin' : 'Salin URL'}</span>
+                    <span>{copiedLink ? (en ? 'Copied' : 'Tersalin') : en ? 'Copy URL' : 'Salin URL'}</span>
                   </button>
                 </div>
               </div>
 
               {/* Multi Device Guide */}
-              <div className="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/40 text-[11px] text-amber-800 dark:text-amber-300 space-y-1">
+              <div className="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900/50 text-[11px] text-amber-800 dark:text-amber-300 space-y-1">
                 <div className="font-bold flex items-center gap-1.5">
-                  <Laptop className="w-3.5 h-3.5" />
-                  <span>Tips Akses Multi-Device & Deploy Vercel:</span>
+                  <Laptop className="w-3.5 h-3.5 shrink-0" />
+                  <span>{en ? 'Multi-Device Access & Deployment Tips:' : 'Tips Akses Multi-Device & Deploy Vercel:'}</span>
                 </div>
-                <p className="text-slate-600 dark:text-slate-400 text-[11px] leading-relaxed">
-                  • <strong>Akses Device Lain:</strong> Kirimkan tautan di atas melalui WhatsApp/Email ke rekan kerja. Aplikasi responsif untuk layar PC, laptop, iPad, dan smartphone.
-                  <br />
-                  • <strong>Deploy ke Vercel / GitHub:</strong> Anda dapat mengunduh source code project ini melalui menu <em>Settings → Export ZIP</em> atau menghubungkan ke GitHub untuk auto-deploy di Vercel dengan satu klik.
+                <p className="text-slate-600 dark:text-slate-300 text-[11px] leading-relaxed">
+                  {en ? (
+                    <>
+                      • <strong>Other Devices:</strong> Send the link above via WhatsApp/Email to colleagues. Responsive across PC, laptop, iPad, and smartphone screens.
+                      <br />
+                      • <strong>Deploy to Vercel / GitHub:</strong> Export the project source code via <em>Settings → Export ZIP</em> or connect to GitHub for one-click auto-deploy.
+                    </>
+                  ) : (
+                    <>
+                      • <strong>Akses Device Lain:</strong> Kirimkan tautan di atas melalui WhatsApp/Email ke rekan kerja. Aplikasi responsif untuk layar PC, laptop, iPad, dan smartphone.
+                      <br />
+                      • <strong>Deploy ke Vercel / GitHub:</strong> Anda dapat mengunduh source code project ini melalui menu <em>Settings → Export ZIP</em> atau menghubungkan ke GitHub untuk auto-deploy di Vercel dengan satu klik.
+                    </>
+                  )}
                 </p>
               </div>
             </div>
           ) : (
             <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                  Pratinjau Ringkasan Periode {bulan}/{tahun}
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                  {en
+                    ? `Summary Preview Period ${resolvedBulan}/${resolvedTahun}`
+                    : `Pratinjau Ringkasan Periode ${resolvedBulan}/${resolvedTahun}`}
                 </span>
                 <button
                   type="button"
                   onClick={handleCopyText}
-                  className={`px-3 py-1 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                     copiedText
                       ? 'bg-emerald-600 text-white'
-                      : 'bg-slate-800 hover:bg-slate-900 text-white dark:bg-slate-700'
+                      : 'bg-slate-800 hover:bg-slate-900 text-white dark:bg-slate-700 dark:hover:bg-slate-600'
                   }`}
                 >
                   {copiedText ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copiedText ? 'Tersalin ke Clipboard' : 'Salin Semua Teks'}</span>
+                  <span>
+                    {copiedText
+                      ? en
+                        ? 'Copied to Clipboard'
+                        : 'Tersalin ke Clipboard'
+                      : en
+                      ? 'Copy All Text'
+                      : 'Salin Semua Teks'}
+                  </span>
                 </button>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 font-mono text-xs text-slate-700 dark:text-slate-300 whitespace-pre-line leading-relaxed max-h-56 overflow-y-auto select-all">
+              <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 font-mono text-xs text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed max-h-56 overflow-y-auto select-all">
                 {shareText}
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-100 dark:bg-slate-900 text-[11px] text-slate-500 flex items-center gap-2">
+              <div className="p-3 rounded-xl bg-slate-100 dark:bg-slate-900 text-[11px] text-slate-600 dark:text-slate-300 flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-500 flex-shrink-0" />
-                <span>Format teks ini siap langsung di-paste ke WhatsApp, Telegram, atau Email resmi laporan manajemen.</span>
+                <span>
+                  {en
+                    ? 'Ready to paste directly into WhatsApp, Telegram, or official management report emails.'
+                    : 'Format teks ini siap langsung di-paste ke WhatsApp, Telegram, atau Email resmi laporan manajemen.'}
+                </span>
               </div>
             </div>
           )}
@@ -297,9 +344,9 @@ Diproses secara real-time melalui Manpower Control System (MPCS).`;
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer"
+            className="px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer"
           >
-            Tutup
+            {en ? 'Close' : 'Tutup'}
           </button>
         </div>
       </div>
