@@ -359,19 +359,19 @@ export const ImportDataModal: React.FC<ImportDataModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-xs animate-in fade-in duration-150 overflow-y-auto">
-      <div className="w-full max-w-4xl max-h-[92vh] bg-white dark:bg-[#0c1220] border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl flex flex-col overflow-hidden my-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/70 backdrop-blur-xs animate-in fade-in duration-150 overflow-y-auto">
+      <div className="w-full max-w-4xl max-h-[92dvh] bg-white dark:bg-[#0c1220] border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden my-auto">
         {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/60 flex-shrink-0">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl mpcs-accent-gradient text-white flex items-center justify-center shadow-md">
+        <div className="flex items-center justify-between gap-2 p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/60 flex-shrink-0">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl mpcs-accent-gradient text-white flex items-center justify-center shadow-md shrink-0">
               <FileUp className="w-5 h-5" />
             </div>
-            <div>
-              <h3 className="text-base font-extrabold text-slate-900 dark:text-slate-100">
+            <div className="min-w-0 flex-1">
+              <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-slate-100 truncate">
                 Import & Integrasi Database Terpadu
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
                 Sinkronisasi data melalui File Excel/CSV, Google Sheets, atau Supabase Database
               </p>
             </div>
@@ -379,27 +379,27 @@ export const ImportDataModal: React.FC<ImportDataModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800 transition-colors"
+            className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800 transition-colors shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-slate-200 dark:border-slate-800 bg-slate-100/60 dark:bg-slate-900/40 p-1.5 gap-1.5 flex-shrink-0">
+        <div className="flex border-b border-slate-200 dark:border-slate-800 bg-slate-100/60 dark:bg-slate-900/40 p-1.5 gap-1.5 flex-shrink-0 overflow-x-auto scrollbar-none">
           <button
             type="button"
             onClick={() => {
               setActiveTab('FILE');
               setPreviewItems([]);
             }}
-            className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex-1 flex items-center justify-center gap-2 py-2 sm:py-2.5 px-3 rounded-2xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'FILE'
                 ? 'bg-white dark:bg-[#0c1220] mpcs-accent-text shadow-xs'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
-            <FileSpreadsheet className="w-4 h-4" />
+            <FileSpreadsheet className="w-4 h-4 shrink-0" />
             <span>Upload Excel / CSV</span>
           </button>
 
@@ -409,13 +409,13 @@ export const ImportDataModal: React.FC<ImportDataModalProps> = ({
               setActiveTab('GSHEETS');
               setPreviewItems([]);
             }}
-            className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex-1 flex items-center justify-center gap-2 py-2 sm:py-2.5 px-3 rounded-2xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'GSHEETS'
                 ? 'bg-white dark:bg-[#0c1220] text-emerald-600 dark:text-emerald-400 shadow-xs'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
-            <Link className="w-4 h-4" />
+            <Link className="w-4 h-4 shrink-0" />
             <span>Google Sheets Live</span>
           </button>
 
@@ -425,29 +425,29 @@ export const ImportDataModal: React.FC<ImportDataModalProps> = ({
               setActiveTab('SUPABASE');
               setPreviewItems([]);
             }}
-            className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex-1 flex items-center justify-center gap-2 py-2 sm:py-2.5 px-3 rounded-2xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'SUPABASE'
                 ? 'bg-white dark:bg-[#0c1220] text-blue-600 dark:text-blue-400 shadow-xs'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
-            <Database className="w-4 h-4" />
+            <Database className="w-4 h-4 shrink-0" />
             <span>Supabase Cloud DB</span>
           </button>
         </div>
 
         {/* Scrollable Content Body */}
-        <div className="p-5 overflow-y-auto space-y-5 flex-1">
+        <div className="p-4 sm:p-5 overflow-y-auto space-y-4 sm:space-y-5 flex-1">
           {/* TAB 1: FILE UPLOAD (EXCEL/CSV) */}
           {activeTab === 'FILE' && (
             <div className="space-y-4">
               {/* Target Type Selector & Download Template */}
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-slate-200 dark:border-slate-700/80">
-                <div>
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-3.5 sm:p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-slate-200 dark:border-slate-700/80">
+                <div className="min-w-0">
                   <label className="text-xs font-bold text-slate-900 dark:text-slate-100 block mb-1">
                     Tujuan Alokasi Data:
                   </label>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     {(['PLAN', 'ACTUAL', 'BOTH'] as const).map((t) => (
                       <button
                         key={t}
@@ -531,13 +531,13 @@ export const ImportDataModal: React.FC<ImportDataModalProps> = ({
           {/* TAB 2: GOOGLE SHEETS LIVE SYNC */}
           {activeTab === 'GSHEETS' && (
             <div className="space-y-4">
-              <div className="p-4 bg-emerald-50/70 dark:bg-emerald-950/40 rounded-2xl border border-emerald-200 dark:border-emerald-800/60 space-y-2.5">
-                <div className="flex items-center justify-between">
+              <div className="p-3.5 sm:p-4 bg-emerald-50/70 dark:bg-emerald-950/40 rounded-2xl border border-emerald-200 dark:border-emerald-800/60 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-bold text-xs">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <span>Dukungan Penuh Kode Departemen (Dept_ID D001 - D023):</span>
                   </div>
-                  <span className="text-[10px] px-2 py-0.5 bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 rounded-full font-bold">
+                  <span className="text-[10px] px-2 py-0.5 bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 rounded-full font-bold shrink-0">
                     Tanpa Kolom Nama Dept
                   </span>
                 </div>
@@ -549,7 +549,7 @@ export const ImportDataModal: React.FC<ImportDataModalProps> = ({
 
               <div className="space-y-3">
                 {/* Method selector: Live Link vs Direct Paste */}
-                <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+                <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
                   <button
                     type="button"
                     onClick={() => setShowPasteDirect(false)}
@@ -579,7 +579,7 @@ export const ImportDataModal: React.FC<ImportDataModalProps> = ({
                     <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">
                       Google Sheets Share URL:
                     </label>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                       <input
                         type="url"
                         value={gsheetsConfig.sheetUrl}
@@ -587,13 +587,13 @@ export const ImportDataModal: React.FC<ImportDataModalProps> = ({
                           setGsheetsConfig((prev) => ({ ...prev, sheetUrl: e.target.value }))
                         }
                         placeholder="https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/edit?usp=sharing"
-                        className="flex-1 px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="flex-1 min-w-0 px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                       />
                       <button
                         type="button"
                         disabled={gsheetsLoading || !gsheetsConfig.sheetUrl.trim()}
                         onClick={handleFetchGoogleSheets}
-                        className="flex items-center gap-1.5 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-xl text-xs font-bold shadow-xs transition-colors cursor-pointer"
+                        className="flex items-center justify-center gap-1.5 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-xl text-xs font-bold shadow-xs transition-colors cursor-pointer shrink-0"
                       >
                         {gsheetsLoading ? (
                           <RefreshCw className="w-4 h-4 animate-spin" />
@@ -609,7 +609,7 @@ export const ImportDataModal: React.FC<ImportDataModalProps> = ({
                   </div>
                 ) : (
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-1">
                       <label className="block text-xs font-bold text-slate-800 dark:text-slate-200">
                         Tempel Teks Baris Google Sheets (CSV / Tab-Separated):
                       </label>
@@ -697,10 +697,10 @@ MP375,D023,7,2026,6,1,"Monthly Manpower Realization (Under) vs Budget July FY 20
           {/* TAB 3: SUPABASE POSTGRESQL CLOUD DATABASE */}
           {activeTab === 'SUPABASE' && (
             <div className="space-y-4">
-              <div className="p-4 bg-blue-50/60 dark:bg-blue-950/30 rounded-2xl border border-blue-200 dark:border-blue-800/60 space-y-2">
-                <div className="flex items-center justify-between">
+              <div className="p-3.5 sm:p-4 bg-blue-50/60 dark:bg-blue-950/30 rounded-2xl border border-blue-200 dark:border-blue-800/60 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 text-blue-800 dark:text-blue-300 font-bold text-xs">
-                    <Server className="w-4 h-4" />
+                    <Server className="w-4 h-4 shrink-0" />
                     <span>Koneksi Supabase PostgreSQL Database</span>
                   </div>
                   <button
@@ -824,14 +824,14 @@ MP375,D023,7,2026,6,1,"Monthly Manpower Realization (Under) vs Budget July FY 20
           {/* PREVIEW TABLE (Shown when rows are parsed/fetched) */}
           {previewItems.length > 0 && (
             <div className="border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden space-y-2 p-3.5 bg-slate-50/50 dark:bg-slate-900/50">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Table className="w-4 h-4 text-red-600 dark:text-red-400" />
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Table className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0" />
                   <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100">
                     Preview Data ({previewItems.length} Baris Terbaca &bull; Target: {effectiveTargetType})
                   </h4>
                 </div>
-                <div className="flex items-center gap-2 text-[11px]">
+                <div className="flex items-center gap-2 text-[11px] shrink-0">
                   <span className="px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold">
                     ✓ {validCount} Valid
                   </span>
@@ -847,31 +847,31 @@ MP375,D023,7,2026,6,1,"Monthly Manpower Realization (Under) vs Budget July FY 20
                 <table className="w-full text-xs">
                   <thead className="mpcs-table-head text-white font-bold sticky top-0">
                     <tr>
-                      <th className="p-2.5 text-left">Status</th>
-                      <th className="p-2.5 text-left">Dept Code</th>
-                      <th className="p-2.5 text-left">Dept Name</th>
-                      <th className="p-2.5 text-center">Bulan</th>
-                      <th className="p-2.5 text-center">Tahun</th>
+                      <th className="p-2.5 text-left whitespace-nowrap">Status</th>
+                      <th className="p-2.5 text-left whitespace-nowrap">Dept Code</th>
+                      <th className="p-2.5 text-left whitespace-nowrap">Dept Name</th>
+                      <th className="p-2.5 text-center whitespace-nowrap">Bulan</th>
+                      <th className="p-2.5 text-center whitespace-nowrap">Tahun</th>
                       {effectiveTargetType === 'ACTUAL' ? (
                         <>
-                          <th className="p-2.5 text-center">Actual RW</th>
-                          <th className="p-2.5 text-center">Actual OS</th>
-                          <th className="p-2.5 text-center">Total Actual</th>
+                          <th className="p-2.5 text-center whitespace-nowrap">Actual RW</th>
+                          <th className="p-2.5 text-center whitespace-nowrap">Actual OS</th>
+                          <th className="p-2.5 text-center whitespace-nowrap">Total Actual</th>
                         </>
                       ) : effectiveTargetType === 'PLAN' ? (
                         <>
-                          <th className="p-2.5 text-center">Plan RW</th>
-                          <th className="p-2.5 text-center">Plan OS</th>
-                          <th className="p-2.5 text-center">Total Plan</th>
+                          <th className="p-2.5 text-center whitespace-nowrap">Plan RW</th>
+                          <th className="p-2.5 text-center whitespace-nowrap">Plan OS</th>
+                          <th className="p-2.5 text-center whitespace-nowrap">Total Plan</th>
                         </>
                       ) : (
                         <>
-                          <th className="p-2.5 text-center">Plan (RW/OS)</th>
-                          <th className="p-2.5 text-center">Actual (RW/OS)</th>
-                          <th className="p-2.5 text-center">Total</th>
+                          <th className="p-2.5 text-center whitespace-nowrap">Plan (RW/OS)</th>
+                          <th className="p-2.5 text-center whitespace-nowrap">Actual (RW/OS)</th>
+                          <th className="p-2.5 text-center whitespace-nowrap">Total</th>
                         </>
                       )}
-                      <th className="p-2.5 text-left">Remarks</th>
+                      <th className="p-2.5 text-left whitespace-nowrap">Remarks</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -999,15 +999,15 @@ MP375,D023,7,2026,6,1,"Monthly Manpower Realization (Under) vs Budget July FY 20
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/60 flex items-center justify-between flex-shrink-0">
-          <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-            <ShieldCheck className="w-4 h-4 text-emerald-600" />
+        <div className="p-3.5 sm:p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/60 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 flex-shrink-0">
+          <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 min-w-0">
+            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>Validasi otomatis terhadap seluruh master departemen PT Ajinomoto Indonesia - PT Ajinex International, Mojokerto Factory</span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-200 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+            className="w-full sm:w-auto px-4 py-2 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-200 rounded-xl text-xs font-bold transition-colors cursor-pointer text-center shrink-0"
           >
             Tutup
           </button>

@@ -36,7 +36,7 @@ export const SessionTimeoutModal: React.FC<SessionTimeoutModalProps> = ({
     <AnimatePresence>
       {isOpen && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center p-4"
+          className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="session-timeout-title"
@@ -57,12 +57,12 @@ export const SessionTimeoutModal: React.FC<SessionTimeoutModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 14 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-md mpcs-surface rounded-3xl border border-amber-300/60 dark:border-amber-700/60 shadow-2xl overflow-hidden"
+            className="relative z-10 w-full max-w-md max-h-[90dvh] flex flex-col mpcs-surface rounded-2xl sm:rounded-3xl border border-amber-300/60 dark:border-amber-700/60 shadow-2xl overflow-hidden"
           >
             {/* Top Amber Accent Strip */}
-            <div className="h-1.5 w-full bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600" />
+            <div className="h-1.5 w-full shrink-0 bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600" />
 
-            <div className="p-6 space-y-5">
+            <div className="p-4 sm:p-6 space-y-4 sm:space-y-5 overflow-y-auto">
               {/* Header */}
               <div className="flex items-start gap-3.5">
                 <div className="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">

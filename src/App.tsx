@@ -1411,7 +1411,7 @@ export const App: React.FC = () => {
   const currentCalMonth = selectedFiscalMonth === 'ALL' ? 4 : fiscalToCalendarMonth(selectedFiscalMonth);
 
   return (
-    <div className="min-h-screen mpcs-canvas text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
+    <div className="min-h-screen overflow-x-clip mpcs-canvas text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
       {/* Desktop & Mobile Collapsible Sidebar */}
       <Sidebar
         isOpen={sidebarOpen}
@@ -1460,7 +1460,7 @@ export const App: React.FC = () => {
           />
 
           {/* Integrated Status Andon Bar */}
-          <div className="px-3.5 sm:px-6 py-2 border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-900/40">
+          <div className="px-2.5 sm:px-6 py-1.5 sm:py-2 border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-900/40">
             <AndonRail
               items={dashboardItems}
               selectedDept={effectiveDept}
@@ -1471,7 +1471,7 @@ export const App: React.FC = () => {
 
         {/* Dynamic Page Views */}
         <main
-          className={`flex-1 p-3.5 sm:p-5 lg:p-6 overflow-x-hidden min-w-0 w-full mx-auto transition-all duration-300 ${
+          className={`flex-1 p-3 sm:p-5 lg:p-6 overflow-x-hidden min-w-0 w-full mx-auto transition-all duration-300 ${
             isWorkspaceFullscreen ? 'max-w-none' : 'max-w-[1720px]'
           }`}
         >

@@ -343,21 +343,21 @@ HR Dept. secara berkala mengumpulkan, memverifikasi, dan merekonsiliasi data hea
       {/* ----------------------------------------------------------- */}
       {/* TOP CONFIDENTIAL BRIEFING BANNER CARD                      */}
       {/* ----------------------------------------------------------- */}
-      <div className="p-5 sm:p-7 rounded-3xl mpcs-surface border shadow-sm relative overflow-hidden">
+      <div className="p-4 sm:p-7 rounded-2xl sm:rounded-3xl mpcs-surface border shadow-sm relative overflow-hidden">
         {/* Subtle Ambient Background Accent */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-[var(--mpcs-accent-soft)] rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
 
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6 relative z-10">
           {/* Left: Ajinomoto Emblem & Briefing Headers */}
-          <div className="flex items-start gap-4">
-            <div className="w-14 h-14 rounded-2xl mpcs-accent-soft border flex items-center justify-center p-2.5 shadow-xs shrink-0">
+          <div className="flex items-start gap-3 sm:gap-4 min-w-0">
+            <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl mpcs-accent-soft border flex items-center justify-center p-2 sm:p-2.5 shadow-xs shrink-0">
               <img
                 src="https://upload.wikimedia.org/wikipedia/commons/0/01/Ajinomoto_Group_Global_Brand_logo.png"
                 alt="Ajinomoto Brand"
                 className="w-full h-full object-contain"
               />
             </div>
-            <div className="space-y-1">
+            <div className="space-y-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="px-2.5 py-0.5 rounded-full mpcs-accent-bg text-white text-[10px] font-black tracking-widest uppercase">
                   {t('exec.confidential')}
@@ -366,7 +366,7 @@ HR Dept. secara berkala mengumpulkan, memverifikasi, dan merekonsiliasi data hea
                   REF: {refCode}
                 </span>
               </div>
-              <h1 className="text-xl sm:text-2xl lg:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+              <h1 className="text-lg sm:text-2xl lg:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
                 {t('exec.title')}
               </h1>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium flex flex-wrap items-center gap-2">
@@ -382,14 +382,14 @@ HR Dept. secara berkala mengumpulkan, memverifikasi, dan merekonsiliasi data hea
           </div>
 
           {/* Right: Executive Action Buttons */}
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
             {/* Mode Presentasi Direksi */}
             <button
               type="button"
               onClick={onOpenPresentationDeck}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-900 hover:bg-black dark:bg-slate-800 dark:hover:bg-slate-700 text-white text-xs font-bold shadow-md hover:shadow-lg transition-all cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
+              className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-slate-900 hover:bg-black dark:bg-slate-800 dark:hover:bg-slate-700 text-white text-xs font-bold shadow-md hover:shadow-lg transition-all cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
             >
-              <MonitorPlay className="w-4 h-4 mpcs-accent-text" />
+              <MonitorPlay className="w-4 h-4 mpcs-accent-text shrink-0" />
               <span>{t('exec.presentationMode')}</span>
             </button>
 
@@ -479,15 +479,15 @@ HR Dept. secara berkala mengumpulkan, memverifikasi, dan merekonsiliasi data hea
           </div>
 
           {/* Bottom Control Strip: Company & Department Scope Filters */}
-          <div className="flex flex-wrap items-center justify-between gap-3 px-0.5">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 sm:gap-3 px-0.5">
             <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
-              <span className="w-1.5 h-1.5 rounded-full mpcs-accent-bg"></span>
+              <span className="w-1.5 h-1.5 rounded-full mpcs-accent-bg shrink-0"></span>
               <span>{t('exec.orgScope')}</span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 w-full sm:w-auto min-w-0">
               {/* Company Selector Dropdown */}
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/90 shadow-2xs">
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/90 shadow-2xs w-full sm:w-auto min-w-0">
                 <Building2 className="w-3.5 h-3.5 mpcs-accent-text shrink-0" />
                 <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 shrink-0">{t('exec.company')}</span>
                 <select
@@ -497,7 +497,7 @@ HR Dept. secara berkala mengumpulkan, memverifikasi, dan merekonsiliasi data hea
                     setSelectedCompany(e.target.value as CompanyFilter);
                     setSelectedDeptId('ALL');
                   }}
-                  className="bg-transparent text-xs font-bold text-slate-800 dark:text-slate-200 focus:outline-hidden cursor-pointer disabled:cursor-not-allowed disabled:opacity-80 pr-1"
+                  className="w-full min-w-0 truncate bg-transparent text-xs font-bold text-slate-800 dark:text-slate-200 focus:outline-hidden cursor-pointer disabled:cursor-not-allowed disabled:opacity-80 pr-1"
                   aria-label={t('exec.company')}
                 >
                   <option value="ALL">{t('dashboard.allCompaniesShort')}</option>
@@ -510,14 +510,14 @@ HR Dept. secara berkala mengumpulkan, memverifikasi, dan merekonsiliasi data hea
               </div>
 
               {/* Department Selector Dropdown */}
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/90 shadow-2xs max-w-full sm:max-w-md">
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/90 shadow-2xs w-full sm:w-auto sm:max-w-md min-w-0">
                 <Building2 className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 shrink-0">{t('exec.department')}</span>
                 {isDeptUser ? (
                   <select
                     value={activeDeptId}
                     disabled
-                    className="bg-transparent text-xs font-bold text-slate-800 dark:text-slate-200 cursor-not-allowed opacity-95 truncate pr-1"
+                    className="w-full min-w-0 bg-transparent text-xs font-bold text-slate-800 dark:text-slate-200 cursor-not-allowed opacity-95 truncate pr-1"
                   >
                     <option value={activeDeptId}>
                       {targetDeptName} ({activeDeptId})
@@ -527,7 +527,7 @@ HR Dept. secara berkala mengumpulkan, memverifikasi, dan merekonsiliasi data hea
                   <select
                     value={selectedDeptId}
                     onChange={(e) => setSelectedDeptId(e.target.value)}
-                    className="bg-transparent text-xs font-bold text-slate-800 dark:text-slate-200 focus:outline-hidden cursor-pointer truncate pr-1"
+                    className="w-full min-w-0 bg-transparent text-xs font-bold text-slate-800 dark:text-slate-200 focus:outline-hidden cursor-pointer truncate pr-1"
                   >
                     <option value="ALL">
                       {selectedCompany === 'ALL'
@@ -550,9 +550,9 @@ HR Dept. secara berkala mengumpulkan, memverifikasi, dan merekonsiliasi data hea
       {/* ----------------------------------------------------------- */}
       {/* 4 MACRO KPI METRIC CARDS                                    */}
       {/* ----------------------------------------------------------- */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {/* Card 1: TOTAL KEBUTUHAN MANPOWER (PLAN) */}
-        <div className="p-5 rounded-3xl mpcs-surface border shadow-sm space-y-2 hover:border-slate-300 dark:hover:border-slate-700 transition-all">
+        <div className="p-4 sm:p-5 rounded-2xl sm:rounded-3xl mpcs-surface border shadow-sm space-y-2 hover:border-slate-300 dark:hover:border-slate-700 transition-all">
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-[10.5px] font-extrabold uppercase tracking-wider">{t('exec.kpiPlan')}</span>
             <Building2 className="w-4 h-4 text-slate-400" />
@@ -578,7 +578,7 @@ HR Dept. secara berkala mengumpulkan, memverifikasi, dan merekonsiliasi data hea
         </div>
 
         {/* Card 2: REALISASI PEMENUHAN MANPOWER */}
-        <div className="p-5 rounded-3xl mpcs-surface border shadow-sm space-y-2 hover:border-slate-300 dark:hover:border-slate-700 transition-all">
+        <div className="p-4 sm:p-5 rounded-2xl sm:rounded-3xl mpcs-surface border shadow-sm space-y-2 hover:border-slate-300 dark:hover:border-slate-700 transition-all">
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-[10.5px] font-extrabold uppercase tracking-wider">{t('exec.kpiActual')}</span>
             <TrendingUp className="w-4 h-4 text-blue-500" />
@@ -608,7 +608,7 @@ HR Dept. secara berkala mengumpulkan, memverifikasi, dan merekonsiliasi data hea
         </div>
 
         {/* Card 3: SELISIH & KESEIMBANGAN KAPASITAS */}
-        <div className="p-5 rounded-3xl mpcs-surface border shadow-sm space-y-2 hover:border-slate-300 dark:hover:border-slate-700 transition-all">
+        <div className="p-4 sm:p-5 rounded-2xl sm:rounded-3xl mpcs-surface border shadow-sm space-y-2 hover:border-slate-300 dark:hover:border-slate-700 transition-all">
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-[10.5px] font-extrabold uppercase tracking-wider">{t('exec.kpiGap')}</span>
             {macroStats.netGapMP === 0 ? (
@@ -654,7 +654,7 @@ HR Dept. secara berkala mengumpulkan, memverifikasi, dan merekonsiliasi data hea
         </div>
 
         {/* Card 4: INDEKS STABILITAS & KEPATUHAN SDM */}
-        <div className="p-5 rounded-3xl mpcs-surface border shadow-sm space-y-2 hover:border-slate-300 dark:hover:border-slate-700 transition-all">
+        <div className="p-4 sm:p-5 rounded-2xl sm:rounded-3xl mpcs-surface border shadow-sm space-y-2 hover:border-slate-300 dark:hover:border-slate-700 transition-all">
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-[10.5px] font-extrabold uppercase tracking-wider">{t('exec.kpiCompliance')}</span>
             <ShieldCheck className="w-4 h-4 text-emerald-500" />
@@ -686,10 +686,10 @@ HR Dept. secara berkala mengumpulkan, memverifikasi, dan merekonsiliasi data hea
       {/* ----------------------------------------------------------- */}
       {/* TWO COLUMNS: STRATEGIC SUMMARY & DIRECTORS DECISION LIST    */}
       {/* ----------------------------------------------------------- */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
         {/* Left Column (8 cols): Rangkuman Strategis untuk Direksi */}
-        <div className="lg:col-span-8 p-6 rounded-3xl bg-white dark:bg-[#0a0f1d] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+        <div className="lg:col-span-8 p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0a0f1d] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
             <div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Sparkles className="w-4 h-4 mpcs-accent-text" />
@@ -731,7 +731,7 @@ HR Dept. secara berkala mengumpulkan, memverifikasi, dan merekonsiliasi data hea
                     : 'Pemenuhan Tenaga Kerja Inti & Kontinuitas Lini Produksi'}
                 </span>
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed pl-6">
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed sm:pl-6">
                 {language === 'en' ? (
                   isSingleDept ? (
                     <>
@@ -778,7 +778,7 @@ HR Dept. secara berkala mengumpulkan, memverifikasi, dan merekonsiliasi data hea
                     : 'Keseimbangan Rasio Regular Worker vs Outsource (RW/OS)'}
                 </span>
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed pl-6">
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed sm:pl-6">
                 {language === 'en' ? (
                   isSingleDept ? (
                     <>
@@ -827,7 +827,7 @@ HR Dept. secara berkala mengumpulkan, memverifikasi, dan merekonsiliasi data hea
                     : 'Monitoring Human Productivity & Efisiensi Alokasi Manpower'}
                 </span>
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed pl-6">
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed sm:pl-6">
                 {language === 'en' ? (
                   isSingleDept ? (
                     <>
@@ -872,7 +872,7 @@ HR Dept. secara berkala mengumpulkan, memverifikasi, dan merekonsiliasi data hea
                     : 'Sentralisasi Database & Rekonsiliasi Data Headcount 23 Departemen'}
                 </span>
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed pl-6">
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed sm:pl-6">
                 {language === 'en' ? (
                   isSingleDept ? (
                     <>
@@ -899,10 +899,10 @@ HR Dept. secara berkala mengumpulkan, memverifikasi, dan merekonsiliasi data hea
 
         {/* Right Column (4 cols): Daftar Keputusan Direksi */}
         <div
-          className="lg:col-span-4 p-6 rounded-3xl bg-white dark:bg-[#0a0f1d] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4"
+          className="lg:col-span-4 p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0a0f1d] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4"
           data-no-translate="true"
         >
-          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
             <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <Award className="w-4 h-4 mpcs-accent-text" />{' '}
               {language === 'en' ? 'Board of Directors Decisions' : 'Daftar Keputusan Direksi'}
@@ -958,13 +958,13 @@ HR Dept. secara berkala mengumpulkan, memverifikasi, dan merekonsiliasi data hea
       {/* COST CENTER BREAKDOWN MATRIX                                */}
       {/* ----------------------------------------------------------- */}
       <div
-        className="p-6 rounded-3xl bg-white dark:bg-[#0a0f1d] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4"
+        className="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0a0f1d] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4"
         data-no-translate="true"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
           <div>
             <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Building2 className="w-4 h-4 mpcs-accent-text" />
+              <Building2 className="w-4 h-4 mpcs-accent-text shrink-0" />
               {language === 'en'
                 ? isSingleDept
                   ? `Manpower Allocation Performance Matrix — ${targetDeptName}`
@@ -986,21 +986,21 @@ HR Dept. secara berkala mengumpulkan, memverifikasi, dan merekonsiliasi data hea
 
           {/* Table Quick Search & Status Filter */}
           {!isDeptUser && (
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="relative">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 w-full sm:w-auto">
+              <div className="relative flex-1 sm:flex-none sm:w-44">
                 <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
                   type="text"
                   placeholder={language === 'en' ? 'Search department...' : 'Cari departemen...'}
                   value={searchDept}
                   onChange={(e) => setSearchDept(e.target.value)}
-                  className="pl-8 pr-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--mpcs-accent)] w-44"
+                  className="pl-8 pr-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[var(--mpcs-accent)] w-full"
                 />
               </div>
               <select
                 value={showStatusFilter}
                 onChange={(e) => setShowStatusFilter(e.target.value as any)}
-                className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 focus:outline-hidden cursor-pointer"
+                className="w-full sm:w-auto px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 focus:outline-hidden cursor-pointer"
               >
                 <option value="ALL">{language === 'en' ? 'All Statuses' : 'Semua Status'}</option>
                 <option value="OPTIMAL">OPTIMAL</option>
@@ -1012,24 +1012,24 @@ HR Dept. secara berkala mengumpulkan, memverifikasi, dan merekonsiliasi data hea
         </div>
 
         {/* Table Content */}
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto rounded-2xl border border-slate-200/70 dark:border-slate-800/80">
           <table className="w-full text-left text-xs border-collapse">
             <thead className="mpcs-table-head text-white">
               <tr className="text-[11px] font-extrabold uppercase tracking-wider">
-                <th className="py-3 px-3">No</th>
-                <th className="py-3 px-3">{language === 'en' ? 'Department' : 'Departemen'}</th>
-                <th className="py-3 px-3 font-mono">{language === 'en' ? 'Code' : 'Kode'}</th>
-                <th className="py-3 px-3 text-right">Plan (Target)</th>
-                <th className="py-3 px-3 text-right">
+                <th className="py-3 px-3 whitespace-nowrap">No</th>
+                <th className="py-3 px-3 whitespace-nowrap">{language === 'en' ? 'Department' : 'Departemen'}</th>
+                <th className="py-3 px-3 font-mono whitespace-nowrap">{language === 'en' ? 'Code' : 'Kode'}</th>
+                <th className="py-3 px-3 text-right whitespace-nowrap">Plan (Target)</th>
+                <th className="py-3 px-3 text-right whitespace-nowrap">
                   {language === 'en' ? 'Actual (Realization)' : 'Actual (Realisasi)'}
                 </th>
-                <th className="py-3 px-3 text-right">
+                <th className="py-3 px-3 text-right whitespace-nowrap">
                   {language === 'en' ? 'Variance (Gap)' : 'Selisih (Gap)'}
                 </th>
-                <th className="py-3 px-3 text-right">
+                <th className="py-3 px-3 text-right whitespace-nowrap">
                   {language === 'en' ? 'Achievement (%)' : 'Pencapaian (%)'}
                 </th>
-                <th className="py-3 px-3 text-center">
+                <th className="py-3 px-3 text-center whitespace-nowrap">
                   {language === 'en' ? 'Audit Status' : 'Status Audit'}
                 </th>
               </tr>

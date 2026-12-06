@@ -39,19 +39,19 @@ export const ApprovalView: React.FC<ApprovalViewProps> = ({
       variants={pageContainerVariants}
       initial="hidden"
       animate="visible"
-      className="space-y-6"
+      className="space-y-4 sm:space-y-6"
     >
       {/* Header */}
       <motion.div
         variants={staggerItemVariants}
-        className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mpcs-surface p-5 rounded-3xl border shadow-xs"
+        className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 mpcs-surface p-4 sm:p-5 rounded-2xl sm:rounded-3xl border shadow-xs"
       >
-        <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shadow-md">
-            <CheckCircle2 className="w-6 h-6" />
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shadow-md shrink-0">
+            <CheckCircle2 className="w-5 h-5 sm:w-6 sm:h-6" />
           </div>
-          <div>
-            <h1 className="text-xl font-extrabold text-slate-900 dark:text-slate-100">
+          <div className="min-w-0">
+            <h1 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-slate-100">
               {t('approval.title')}
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -60,7 +60,7 @@ export const ApprovalView: React.FC<ApprovalViewProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <span className="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-xs font-bold text-amber-700 dark:text-amber-300">
             {pendingList.length} {t('approval.waitingCount')}
           </span>
@@ -70,7 +70,7 @@ export const ApprovalView: React.FC<ApprovalViewProps> = ({
       {/* Pending Requests Queue */}
       <motion.div
         variants={staggerItemVariants}
-        className="mpcs-surface p-5 rounded-3xl border shadow-xs space-y-4"
+        className="mpcs-surface p-4 sm:p-5 rounded-2xl sm:rounded-3xl border shadow-xs space-y-4"
       >
         <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
           <Clock className="w-4 h-4 text-amber-500" />
@@ -92,14 +92,14 @@ export const ApprovalView: React.FC<ApprovalViewProps> = ({
                 key={req.id}
                 className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/80 shadow-xs hover:shadow-md space-y-3 transition-shadow"
               >
-                <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-700/60">
-                  <div>
-                    <h4 className="text-xs font-extrabold text-slate-900 dark:text-slate-100">{req.deptName}</h4>
-                    <span className="text-[10px] text-slate-400 font-mono">
+                <div className="flex items-start justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-700/60">
+                  <div className="min-w-0">
+                    <h4 className="text-xs font-extrabold text-slate-900 dark:text-slate-100 truncate">{req.deptName}</h4>
+                    <span className="text-[10px] text-slate-400 font-mono block break-words">
                       ID: {req.id} • {t('approval.colPeriod')}: {language === 'en' ? `Month ${req.bulan}/${req.tahun}` : `Bulan ${req.bulan}/${req.tahun}`}
                     </span>
                   </div>
-                  <span className="px-2 py-0.5 text-[10px] font-bold bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 rounded-full">
+                  <span className="px-2 py-0.5 text-[10px] font-bold bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 rounded-full shrink-0">
                     PENDING
                   </span>
                 </div>
@@ -120,7 +120,7 @@ export const ApprovalView: React.FC<ApprovalViewProps> = ({
                 <div className="text-xs space-y-1 bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800">
                   <div className="text-slate-500 text-[10px]">{t('approval.justification')}</div>
                   <p className="text-slate-700 dark:text-slate-300 italic">{req.remarks || t('approval.noNotes')}</p>
-                  <div className="pt-2 text-[10px] text-slate-400 flex items-center justify-between">
+                  <div className="pt-2 text-[10px] text-slate-400 flex flex-wrap items-center justify-between gap-1">
                     <span>{t('approval.by')} {req.requestedBy}</span>
                     <span>{new Date(req.requestedAt).toLocaleString(locale)}</span>
                   </div>
@@ -158,7 +158,7 @@ export const ApprovalView: React.FC<ApprovalViewProps> = ({
       {historyList.length > 0 && (
         <motion.div
           variants={staggerItemVariants}
-          className="mpcs-surface p-5 rounded-3xl border shadow-xs space-y-3"
+          className="mpcs-surface p-4 sm:p-5 rounded-2xl sm:rounded-3xl border shadow-xs space-y-3"
         >
           <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
             {t('approval.historyTitle')} ({historyList.length})
@@ -167,13 +167,13 @@ export const ApprovalView: React.FC<ApprovalViewProps> = ({
             <table className="w-full text-xs">
               <thead className="mpcs-table-head text-white font-bold">
                 <tr>
-                  <th className="p-2.5 text-left">{t('approval.colDept')}</th>
-                  <th className="p-2.5 text-center">{t('approval.colPeriod')}</th>
-                  <th className="p-2.5 text-center">Actual RW</th>
-                  <th className="p-2.5 text-center">Actual OS</th>
-                  <th className="p-2.5 text-left">{t('approval.colJustification')}</th>
-                  <th className="p-2.5 text-center">{t('approval.colStatus')}</th>
-                  <th className="p-2.5 text-left">{t('approval.colReviewedBy')}</th>
+                  <th className="p-2.5 text-left whitespace-nowrap">{t('approval.colDept')}</th>
+                  <th className="p-2.5 text-center whitespace-nowrap">{t('approval.colPeriod')}</th>
+                  <th className="p-2.5 text-center whitespace-nowrap">Actual RW</th>
+                  <th className="p-2.5 text-center whitespace-nowrap">Actual OS</th>
+                  <th className="p-2.5 text-left whitespace-nowrap">{t('approval.colJustification')}</th>
+                  <th className="p-2.5 text-center whitespace-nowrap">{t('approval.colStatus')}</th>
+                  <th className="p-2.5 text-left whitespace-nowrap">{t('approval.colReviewedBy')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -215,7 +215,7 @@ export const ApprovalView: React.FC<ApprovalViewProps> = ({
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.94 }}
-              className="w-full max-w-sm mpcs-surface border rounded-3xl p-5 shadow-2xl space-y-4"
+              className="w-full max-w-sm max-h-[90dvh] overflow-y-auto mpcs-surface border rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-2xl space-y-4"
             >
               <div className="flex items-center gap-2 text-sm font-bold text-rose-600">
                 <AlertTriangle className="w-5 h-5" />

@@ -342,7 +342,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
         {/* Enterprise Language & Localization Panel (4 cols) */}
         <div
-          className="xl:col-span-4 mpcs-surface p-5 sm:p-6 rounded-3xl border shadow-xs flex flex-col justify-between space-y-5"
+          className="xl:col-span-4 mpcs-surface p-4 sm:p-6 rounded-2xl sm:rounded-3xl border shadow-xs flex flex-col justify-between space-y-5"
           data-no-translate="true"
         >
           <div className="space-y-4">
@@ -385,17 +385,17 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       {/* 3. User Profile Showcase & System Telemetry */}
       <motion.div variants={staggerItemVariants} className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* User Profile Card (7 cols on lg) */}
-        <div className="lg:col-span-7 mpcs-surface p-5 sm:p-6 rounded-3xl border shadow-xs flex flex-col justify-between relative overflow-hidden">
+        <div className="lg:col-span-7 mpcs-surface p-4 sm:p-6 rounded-2xl sm:rounded-3xl border shadow-xs flex flex-col justify-between relative overflow-hidden">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3 sm:gap-4 min-w-0">
               <div
-                className={`w-16 h-16 rounded-2xl ${userAvatarClass} text-white flex items-center justify-center font-extrabold text-xl shadow-md shrink-0 ring-4 ring-slate-100 dark:ring-slate-800`}
+                className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl ${userAvatarClass} text-white flex items-center justify-center font-extrabold text-lg sm:text-xl shadow-md shrink-0 ring-4 ring-slate-100 dark:ring-slate-800`}
               >
                 {user?.nama ? user.nama.substring(0, 2).toUpperCase() : 'AJ'}
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h3 className="text-lg font-extrabold text-slate-900 dark:text-slate-100 truncate">
+                  <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-slate-100 truncate">
                     {user?.nama || 'Registered User'}
                   </h3>
                   <span className="text-[11px] font-extrabold uppercase tracking-wider mpcs-accent-text">
@@ -420,7 +420,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               </div>
             </div>
 
-            <div className="flex sm:flex-col items-center sm:items-end gap-2 shrink-0">
+            <div className="w-full sm:w-auto flex sm:flex-col items-stretch sm:items-end gap-2 shrink-0">
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.96 }}
@@ -447,58 +447,58 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
 
         {/* System Telemetry & Health Cards (5 cols on lg) */}
-        <div className="lg:col-span-5 grid grid-cols-2 gap-3">
-          <div className="mpcs-surface p-4 rounded-2xl border shadow-xs flex flex-col justify-between">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-slate-500 dark:text-slate-300 uppercase tracking-wider">{t('settings.cloudEngine')}</span>
-              <div className="w-7 h-7 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-300 flex items-center justify-center">
+        <div className="lg:col-span-5 grid grid-cols-2 gap-2.5 sm:gap-3">
+          <div className="mpcs-surface p-3 sm:p-4 rounded-2xl border shadow-xs flex flex-col justify-between min-w-0">
+            <div className="flex items-center justify-between gap-1.5">
+              <span className="text-[10.5px] sm:text-[11px] font-bold text-slate-500 dark:text-slate-300 uppercase tracking-wider truncate">{t('settings.cloudEngine')}</span>
+              <div className="w-7 h-7 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-300 flex items-center justify-center shrink-0">
                 <Cloud className="w-3.5 h-3.5" />
               </div>
             </div>
-            <div className="mt-2">
-              <div className="text-base font-extrabold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 dark:text-emerald-400" /> {t('settings.synced')}
+            <div className="mt-2 min-w-0">
+              <div className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-slate-100 flex items-center gap-1.5 truncate">
+                <CheckCircle2 className="w-4 h-4 text-emerald-500 dark:text-emerald-400 shrink-0" /> <span className="truncate">{t('settings.synced')}</span>
               </div>
-              <p className="text-[10px] text-slate-500 dark:text-slate-300 mt-0.5">Real-time Multi-device</p>
+              <p className="text-[10px] text-slate-500 dark:text-slate-300 mt-0.5 truncate">Real-time Multi-device</p>
             </div>
           </div>
 
-          <div className="mpcs-surface p-4 rounded-2xl border shadow-xs flex flex-col justify-between">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-slate-500 dark:text-slate-300 uppercase tracking-wider">{t('settings.vaultSecurity')}</span>
-              <div className="w-7 h-7 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-300 flex items-center justify-center">
+          <div className="mpcs-surface p-3 sm:p-4 rounded-2xl border shadow-xs flex flex-col justify-between min-w-0">
+            <div className="flex items-center justify-between gap-1.5">
+              <span className="text-[10.5px] sm:text-[11px] font-bold text-slate-500 dark:text-slate-300 uppercase tracking-wider truncate">{t('settings.vaultSecurity')}</span>
+              <div className="w-7 h-7 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-300 flex items-center justify-center shrink-0">
                 <Shield className="w-3.5 h-3.5" />
               </div>
             </div>
-            <div className="mt-2">
-              <div className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">{t('settings.protected')}</div>
-              <p className="text-[10px] text-slate-500 dark:text-slate-300 mt-0.5">ISO 27001 Compliant</p>
+            <div className="mt-2 min-w-0">
+              <div className="text-sm sm:text-base font-extrabold text-emerald-600 dark:text-emerald-400 truncate">{t('settings.protected')}</div>
+              <p className="text-[10px] text-slate-500 dark:text-slate-300 mt-0.5 truncate">ISO 27001 Compliant</p>
             </div>
           </div>
 
-          <div className="mpcs-surface p-4 rounded-2xl border shadow-xs flex flex-col justify-between">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-slate-500 dark:text-slate-300 uppercase tracking-wider">{t('settings.dbStorage')}</span>
-              <div className="w-7 h-7 rounded-xl bg-purple-50 dark:bg-purple-950 text-purple-600 dark:text-purple-300 flex items-center justify-center">
+          <div className="mpcs-surface p-3 sm:p-4 rounded-2xl border shadow-xs flex flex-col justify-between min-w-0">
+            <div className="flex items-center justify-between gap-1.5">
+              <span className="text-[10.5px] sm:text-[11px] font-bold text-slate-500 dark:text-slate-300 uppercase tracking-wider truncate">{t('settings.dbStorage')}</span>
+              <div className="w-7 h-7 rounded-xl bg-purple-50 dark:bg-purple-950 text-purple-600 dark:text-purple-300 flex items-center justify-center shrink-0">
                 <HardDrive className="w-3.5 h-3.5" />
               </div>
             </div>
-            <div className="mt-2">
-              <div className="text-base font-extrabold text-slate-900 dark:text-slate-100">Hybrid Mirror</div>
-              <p className="text-[10px] text-slate-500 dark:text-slate-300 mt-0.5">Indexed Local + Cloud</p>
+            <div className="mt-2 min-w-0">
+              <div className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-slate-100 truncate">Hybrid Mirror</div>
+              <p className="text-[10px] text-slate-500 dark:text-slate-300 mt-0.5 truncate">Indexed Local + Cloud</p>
             </div>
           </div>
 
-          <div className="mpcs-surface p-4 rounded-2xl border shadow-xs flex flex-col justify-between">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-slate-500 dark:text-slate-300 uppercase tracking-wider">{t('settings.timezone')}</span>
-              <div className="w-7 h-7 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-300 flex items-center justify-center">
+          <div className="mpcs-surface p-3 sm:p-4 rounded-2xl border shadow-xs flex flex-col justify-between min-w-0">
+            <div className="flex items-center justify-between gap-1.5">
+              <span className="text-[10.5px] sm:text-[11px] font-bold text-slate-500 dark:text-slate-300 uppercase tracking-wider truncate">{t('settings.timezone')}</span>
+              <div className="w-7 h-7 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-300 flex items-center justify-center shrink-0">
                 <Clock className="w-3.5 h-3.5" />
               </div>
             </div>
-            <div className="mt-2">
-              <div className="text-base font-extrabold text-slate-900 dark:text-slate-100 font-mono tabular-nums">WIB (UTC+7)</div>
-              <p className="text-[10px] text-slate-500 dark:text-slate-300 mt-0.5">Mojokerto Standard Time</p>
+            <div className="mt-2 min-w-0">
+              <div className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-slate-100 font-mono tabular-nums truncate">WIB (UTC+7)</div>
+              <p className="text-[10px] text-slate-500 dark:text-slate-300 mt-0.5 truncate">Mojokerto Standard Time</p>
             </div>
           </div>
         </div>
@@ -508,7 +508,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       {isAdminOrHR && onOpenUserManagement && (
         <motion.div
           variants={staggerItemVariants}
-          className="mpcs-hero-gradient text-white p-5 sm:p-6 rounded-3xl shadow-lg space-y-4 relative overflow-hidden"
+          className="mpcs-hero-gradient text-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl shadow-lg space-y-4 relative overflow-hidden"
         >
           <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -545,22 +545,22 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       {/* 5. Core Configuration Bento Grid */}
       <motion.div variants={staggerItemVariants} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {/* Module 1: Profile & Account Details */}
-        <div className="mpcs-surface p-5 rounded-3xl border shadow-xs flex flex-col justify-between space-y-4">
+        <div className="mpcs-surface p-4 sm:p-5 rounded-2xl sm:rounded-3xl border shadow-xs flex flex-col justify-between space-y-4">
           <div>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <div className="p-2.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-900/50">
+            <div className="flex items-center justify-between gap-2.5 flex-wrap">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="p-2.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-900/50 shrink-0">
                   <UserCheck className="w-5 h-5" />
                 </div>
-                <div>
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100">{t('settings.profileCardTitle')}</h4>
-                  <p className="text-[11px] text-slate-500">{t('settings.profileCardSub')}</p>
+                <div className="min-w-0">
+                  <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">{t('settings.profileCardTitle')}</h4>
+                  <p className="text-[11px] text-slate-500 truncate">{t('settings.profileCardSub')}</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={onOpenProfile}
-                className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-xs transition-colors cursor-pointer"
+                className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-xs transition-colors cursor-pointer shrink-0"
               >
                 {t('settings.profileCardBtn')}
               </button>
@@ -578,22 +578,22 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
         {/* Module 2: Cloud Sync (Admin / System) */}
         {user?.role === 'ADMIN' && (
-          <div className="mpcs-surface p-5 rounded-3xl border shadow-xs flex flex-col justify-between space-y-4">
+          <div className="mpcs-surface p-4 sm:p-5 rounded-2xl sm:rounded-3xl border shadow-xs flex flex-col justify-between space-y-4">
             <div>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <div className="p-2.5 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-900/50">
+              <div className="flex items-center justify-between gap-2.5 flex-wrap">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="p-2.5 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-900/50 shrink-0">
                     <Cloud className="w-5 h-5" />
                   </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100">{t('settings.cloudCardTitle')}</h4>
-                    <p className="text-[11px] text-slate-500">{t('settings.cloudCardSub')}</p>
+                  <div className="min-w-0">
+                    <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">{t('settings.cloudCardTitle')}</h4>
+                    <p className="text-[11px] text-slate-500 truncate">{t('settings.cloudCardSub')}</p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={onOpenCloudSync}
-                  className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-xs transition-colors cursor-pointer"
+                  className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-xs transition-colors cursor-pointer shrink-0"
                 >
                   Sync DB
                 </button>
@@ -611,22 +611,22 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         )}
 
         {/* Module 3: Automated Reports */}
-        <div className="mpcs-surface p-5 rounded-3xl border shadow-xs flex flex-col justify-between space-y-4">
+        <div className="mpcs-surface p-4 sm:p-5 rounded-2xl sm:rounded-3xl border shadow-xs flex flex-col justify-between space-y-4">
           <div>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <div className="p-2.5 rounded-2xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 border border-purple-100 dark:border-purple-900/50">
+            <div className="flex items-center justify-between gap-2.5 flex-wrap">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="p-2.5 rounded-2xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 border border-purple-100 dark:border-purple-900/50 shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
-                <div>
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100">{t('settings.autoReportTitle')}</h4>
-                  <p className="text-[11px] text-slate-500">{t('settings.autoReportSub')}</p>
+                <div className="min-w-0">
+                  <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">{t('settings.autoReportTitle')}</h4>
+                  <p className="text-[11px] text-slate-500 truncate">{t('settings.autoReportSub')}</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={onOpenAutomatedReports}
-                className="px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold shadow-xs transition-colors cursor-pointer"
+                className="px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold shadow-xs transition-colors cursor-pointer shrink-0"
               >
                 {t('settings.autoReportBtn')}
               </button>
@@ -644,14 +644,14 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
         {/* Module 4: Database Integrations (Excel, GSheets, Supabase) - Admin Only */}
         {user?.role === 'ADMIN' && onOpenImportData && (
-          <div className="mpcs-surface p-5 rounded-3xl border shadow-xs flex flex-col justify-between space-y-4 md:col-span-2 lg:col-span-3">
+          <div className="mpcs-surface p-4 sm:p-5 rounded-2xl sm:rounded-3xl border shadow-xs flex flex-col justify-between space-y-4 md:col-span-2 lg:col-span-3">
             <div>
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="p-2.5 rounded-2xl mpcs-accent-soft border">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="p-2.5 rounded-2xl mpcs-accent-soft border shrink-0">
                     <Database className="w-5 h-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100">
                       {t('settings.dbIntegrationTitle')}
                     </h4>
@@ -662,7 +662,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 <button
                   type="button"
                   onClick={onOpenImportData}
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 mpcs-accent-gradient text-white rounded-xl text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 mpcs-accent-gradient text-white rounded-xl text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <FileUp className="w-3.5 h-3.5" />
                   <span>{t('settings.dbIntegrationBtn')}</span>
@@ -673,7 +673,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               </p>
             </div>
 
-            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
               <span>{t('settings.supportedFormats')}</span>
               <span className="font-semibold mpcs-accent-text">Multi-Source</span>
             </div>
@@ -682,7 +682,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
         {/* Module 5: Session Security & Auto-Timeout */}
         <div
-          className="mpcs-surface p-5 rounded-3xl border shadow-xs flex flex-col justify-between space-y-4 md:col-span-2 lg:col-span-3"
+          className="mpcs-surface p-4 sm:p-5 rounded-2xl sm:rounded-3xl border shadow-xs flex flex-col justify-between space-y-4 md:col-span-2 lg:col-span-3"
           data-no-translate="true"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">

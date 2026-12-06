@@ -127,14 +127,14 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
         aria-expanded={isOpen}
         aria-haspopup="menu"
         title={`${t('theme.pickerTitle')} · ${theme.name[language]}`}
-        className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
+        className={`flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2.5 py-1.5 rounded-xl border transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
           darkSurface
             ? 'bg-slate-800/90 hover:bg-slate-700 border-slate-700 text-slate-200'
             : 'bg-slate-100/90 dark:bg-slate-800/80 hover:bg-slate-200/80 dark:hover:bg-slate-800 border-slate-200/80 dark:border-slate-700/80 text-slate-700 dark:text-slate-200'
         } ${className}`}
       >
         <span
-          className="w-3 h-3 rounded-full ring-2 ring-white/80 dark:ring-slate-900 shrink-0"
+          className="hidden min-[360px]:inline-block w-3 h-3 rounded-full ring-2 ring-white/80 dark:ring-slate-900 shrink-0"
           style={{ backgroundColor: theme.swatches.accent }}
         />
         <Palette className="w-3.5 h-3.5 opacity-80 shrink-0" />
@@ -153,7 +153,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
             exit={{ opacity: 0, y: 6, scale: 0.96 }}
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
             role="menu"
-            className="absolute right-0 mt-2 w-80 sm:w-[340px] rounded-2xl bg-white dark:bg-[#0f1627] border border-slate-200 dark:border-slate-800 shadow-2xl p-3.5 z-[90] origin-top-right"
+            className="fixed inset-x-3 top-14 sm:inset-x-auto sm:top-auto sm:absolute sm:right-0 sm:mt-2 w-auto sm:w-[340px] max-w-[360px] mx-auto sm:mx-0 max-h-[82dvh] overflow-y-auto rounded-2xl bg-white dark:bg-[#0f1627] border border-slate-200 dark:border-slate-800 shadow-2xl p-3.5 z-[90] origin-top sm:origin-top-right"
           >
             {/* Header & Quick Light/Dark Switch */}
             <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">

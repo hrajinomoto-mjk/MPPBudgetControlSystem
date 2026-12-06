@@ -122,22 +122,22 @@ export const LoginView: React.FC<LoginViewProps> = ({
   return (
     <div className="min-h-screen bg-slate-900 dark:bg-[#070b14] flex flex-col lg:flex-row font-sans text-slate-100 transition-colors duration-300">
       {/* 1. Left Showcase Column (Desktop Visual & Corporate Branding) */}
-      <div className="lg:w-5/12 xl:w-1/2 relative mpcs-hero-gradient p-6 sm:p-10 lg:p-12 flex flex-col justify-between overflow-hidden border-b lg:border-b-0 lg:border-r border-white/10">
+      <div className="lg:w-5/12 xl:w-1/2 relative mpcs-hero-gradient p-5 sm:p-10 lg:p-12 flex flex-col justify-between overflow-hidden border-b lg:border-b-0 lg:border-r border-white/10">
         {/* Ambient Glows */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-red-500/20 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
 
         {/* Top Branding */}
-        <div className="relative z-10 space-y-6">
-          <div className="flex items-center justify-between">
-            <div className="inline-flex items-center gap-3 bg-white p-2.5 px-4 rounded-2xl shadow-xl">
+        <div className="relative z-10 space-y-5 sm:space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="inline-flex items-center gap-2 sm:gap-3 bg-white py-2 px-3 sm:py-2.5 sm:px-4 rounded-2xl shadow-xl">
               <img
                 src="https://upload.wikimedia.org/wikipedia/commons/0/01/Ajinomoto_Group_Global_Brand_logo.png"
                 alt="Ajinomoto Logo"
-                className="h-8 object-contain"
+                className="h-6 sm:h-8 object-contain"
               />
-              <div className="h-5 w-px bg-slate-200" />
-              <span className="text-xs font-black text-slate-900 tracking-tight">MOJOKERTO FACTORY</span>
+              <div className="h-4 sm:h-5 w-px bg-slate-200" />
+              <span className="text-[11px] sm:text-xs font-black text-slate-900 tracking-tight">MOJOKERTO FACTORY</span>
             </div>
 
             {onNavigateToLanding && (
@@ -168,8 +168,8 @@ export const LoginView: React.FC<LoginViewProps> = ({
         </div>
 
         {/* Middle Factory Real-time Telemetry Card */}
-        <div className="relative z-10 my-8 p-5 rounded-3xl bg-black/30 border border-white/15 backdrop-blur-md space-y-4 shadow-xl">
-          <div className="flex items-center justify-between border-b border-white/10 pb-3">
+        <div className="relative z-10 my-5 sm:my-8 p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-black/30 border border-white/15 backdrop-blur-md space-y-3.5 sm:space-y-4 shadow-xl">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
             <div className="flex items-center gap-2 text-xs font-bold text-white">
               <Clock className="w-4 h-4 text-amber-400" />
               <span>{t('login.factoryTime')}</span>
@@ -179,7 +179,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
             </span>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 text-xs">
             <div className="p-3 bg-white/5 rounded-2xl border border-white/10">
               <span className="text-[10px] text-white/75 block uppercase font-semibold">{t('login.activeShift')}</span>
               <span className="font-bold text-white text-xs block truncate mt-0.5">{currentShift}</span>
@@ -216,9 +216,9 @@ export const LoginView: React.FC<LoginViewProps> = ({
       </div>
 
       {/* 2. Right Form Column (Clean, Secure Enterprise Auth) */}
-      <div className="lg:w-7/12 xl:w-1/2 flex-1 p-6 sm:p-10 lg:p-14 flex flex-col justify-between relative bg-slate-900 dark:bg-[#070b14] overflow-y-auto">
+      <div className="lg:w-7/12 xl:w-1/2 flex-1 p-5 sm:p-10 lg:p-14 flex flex-col justify-between relative bg-slate-900 dark:bg-[#070b14] overflow-y-auto">
         {/* Top Navbar in Form Column */}
-        <div className="flex items-center justify-between gap-2 pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-4">
           {onNavigateToLanding ? (
             <button
               type="button"

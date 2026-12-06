@@ -343,12 +343,12 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
   ];
 
   return (
-    <div className="min-h-screen mpcs-canvas text-slate-900 dark:text-slate-100 font-sans transition-colors duration-300">
+    <div className="min-h-screen overflow-x-clip mpcs-canvas text-slate-900 dark:text-slate-100 font-sans transition-colors duration-300">
       {/* 1. Header / Navigation Bar */}
       <header className="sticky top-0 z-40 mpcs-header backdrop-blur-md border-b transition-colors">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
           {/* Logo & Brand */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0">
             <div className="bg-white p-1.5 rounded-xl shadow-xs border border-slate-200 flex items-center justify-center">
               <img
                 src="https://upload.wikimedia.org/wikipedia/commons/0/01/Ajinomoto_Group_Global_Brand_logo.png"
@@ -411,14 +411,14 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
           </nav>
 
           {/* Actions, Language Switcher, Theme Picker & Login Button */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <LanguageSwitcher variant="compact" />
             <ThemeToggle isDark={isDark} onToggle={onToggleTheme} variant="picker" />
 
             <button
               type="button"
               onClick={onNavigateToLogin}
-              className="px-4 py-2 mpcs-accent-gradient text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
+              className="px-2.5 sm:px-4 py-1.5 sm:py-2 mpcs-accent-gradient text-white rounded-xl text-[11px] sm:text-xs font-bold transition-all flex items-center gap-1 sm:gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
             >
               <span>{t('landing.enterPortal')}</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -445,9 +445,9 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
             {/* Left Hero Text */}
             <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
               {/* Eyebrow badge */}
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full mpcs-accent-soft border text-xs font-semibold shadow-xs">
-                <span className="w-2 h-2 rounded-full mpcs-accent-bar animate-pulse" />
-                <span>PT AJINOMOTO INDONESIA - PT AJINEX INTERNATIONAL, MOJOKERTO FACTORY</span>
+              <div className="inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded-2xl sm:rounded-full mpcs-accent-soft border text-[10.5px] sm:text-xs font-semibold shadow-xs max-w-full text-center">
+                <span className="w-2 h-2 rounded-full mpcs-accent-bar animate-pulse shrink-0" />
+                <span className="leading-snug">PT AJINOMOTO INDONESIA - PT AJINEX INTERNATIONAL, MOJOKERTO FACTORY</span>
               </div>
 
               {/* Title */}
@@ -466,16 +466,16 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
               </p>
 
               {/* Live Factory Time Bar */}
-              <div className="inline-flex items-center gap-4 p-2.5 px-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs shadow-xs">
+              <div className="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-4 p-2.5 px-3.5 sm:px-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs shadow-xs max-w-full">
                 <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400">
-                  <Clock className="w-4 h-4 mpcs-accent-text" />
+                  <Clock className="w-4 h-4 mpcs-accent-text shrink-0" />
                   <span className="font-mono font-bold text-slate-800 dark:text-slate-200">
                     {currentTime.toLocaleTimeString('id-ID')} WIB
                   </span>
                 </div>
-                <div className="h-3 w-px bg-slate-200 dark:bg-slate-700" />
+                <div className="hidden sm:block h-3 w-px bg-slate-200 dark:bg-slate-700" />
                 <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping shrink-0" />
                   <span>Sistem Real-Time Online (FY 2025/2026)</span>
                 </div>
               </div>

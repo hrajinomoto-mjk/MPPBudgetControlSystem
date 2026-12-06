@@ -594,7 +594,7 @@ export const UserManagementView: React.FC<UserManagementViewProps> = ({
                 className="p-4 rounded-2xl bg-white dark:bg-[#0c1220] border border-slate-200 dark:border-slate-800 hover:border-red-500/50 dark:hover:border-red-500/50 transition-all shadow-xs space-y-3 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-3 lg:items-center"
               >
                 {/* Column 1: Dept & PIC */}
-                <div className="lg:col-span-3 flex items-start gap-3">
+                <div className="lg:col-span-3 flex items-start gap-3 min-w-0">
                   <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 text-white flex-shrink-0 flex items-center justify-center font-mono font-bold text-xs border border-slate-700 shadow-xs">
                     {u.deptId}
                   </div>
@@ -699,11 +699,11 @@ export const UserManagementView: React.FC<UserManagementViewProps> = ({
                 </div>
 
                 {/* Column 4: Admin Maintenance Actions */}
-                <div className="lg:col-span-3 flex items-center justify-end gap-1.5 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100 dark:border-slate-800">
+                <div className="lg:col-span-3 flex flex-wrap items-center justify-end gap-1.5 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100 dark:border-slate-800">
                   <button
                     type="button"
                     onClick={() => handleStartChangePassword(u)}
-                    className="flex items-center gap-1 px-3 py-1.5 bg-red-50 hover:bg-red-100 dark:bg-red-950/50 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800/80 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                    className="flex-1 sm:flex-initial flex items-center justify-center gap-1 px-3 py-1.5 bg-red-50 hover:bg-red-100 dark:bg-red-950/50 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800/80 rounded-xl text-xs font-bold transition-colors cursor-pointer"
                   >
                     <Key className="w-3.5 h-3.5" />
                     <span>Ganti Pass</span>
@@ -712,7 +712,7 @@ export const UserManagementView: React.FC<UserManagementViewProps> = ({
                   <button
                     type="button"
                     onClick={() => handleStartEditUser(u)}
-                    className="flex items-center gap-1 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                    className="flex-1 sm:flex-initial flex items-center justify-center gap-1 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl text-xs font-bold transition-colors cursor-pointer"
                   >
                     <Edit3 className="w-3.5 h-3.5 text-slate-500" />
                     <span>Edit PIC</span>
@@ -732,19 +732,19 @@ export const UserManagementView: React.FC<UserManagementViewProps> = ({
         </div>
 
         {/* Footer Info */}
-        <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+        <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-500">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
             <span>Seluruh perubahan password langsung aktif dan dicatat dalam audit trail sistem.</span>
           </div>
-          <span className="font-mono text-[11px] text-slate-400">Total Akun: {filteredUsers.length}</span>
+          <span className="font-mono text-[11px] text-slate-400 shrink-0">Total Akun: {filteredUsers.length}</span>
         </div>
       </motion.div>
 
       {/* Sub-Modal: Ganti Password Departemen */}
       {passwordModalUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in">
-          <div className="bg-white dark:bg-[#0f172a] w-full max-w-md rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl p-6 space-y-4">
+          <div className="bg-white dark:bg-[#0f172a] w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl p-4 sm:p-6 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 rounded-xl bg-red-50 dark:bg-red-950 text-red-600">
@@ -840,7 +840,7 @@ export const UserManagementView: React.FC<UserManagementViewProps> = ({
       {/* Sub-Modal: Edit Profil PIC */}
       {editingUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in">
-          <div className="bg-white dark:bg-[#0f172a] w-full max-w-md rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl p-6 space-y-4">
+          <div className="bg-white dark:bg-[#0f172a] w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl p-4 sm:p-6 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600">
@@ -932,7 +932,7 @@ export const UserManagementView: React.FC<UserManagementViewProps> = ({
       {/* Sub-Modal: Tambah Akun Baru */}
       {isAddUserOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in">
-          <div className="bg-white dark:bg-[#0f172a] w-full max-w-md rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl p-6 space-y-4">
+          <div className="bg-white dark:bg-[#0f172a] w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl p-4 sm:p-6 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 rounded-xl mpcs-accent-soft">
@@ -957,7 +957,7 @@ export const UserManagementView: React.FC<UserManagementViewProps> = ({
             </div>
 
             <form onSubmit={handleCreateNewUser} className="space-y-3 text-xs">
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div>
                   <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Kode Departemen</label>
                   <input

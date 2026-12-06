@@ -130,14 +130,14 @@ export const Navbar: React.FC<NavbarProps> = ({
       : 'mpcs-accent-gradient';
 
   return (
-    <header className="sticky top-0 z-30 flex items-center justify-between px-3.5 sm:px-6 py-2.5 mpcs-header backdrop-blur-md border-b transition-colors shadow-xs">
+    <header className="sticky top-0 z-30 flex items-center justify-between gap-1 sm:gap-3 px-2 sm:px-6 py-2 sm:py-2.5 mpcs-header backdrop-blur-md border-b transition-colors shadow-xs">
       {/* Left zone: Mobile toggle & Command search */}
-      <div className="flex items-center gap-2 sm:gap-3 flex-1 max-w-lg min-w-0">
+      <div className="flex items-center gap-1 min-[360px]:gap-1.5 sm:gap-3 flex-1 max-w-lg min-w-0">
         {onOpenSidebar && (
           <button
             type="button"
             onClick={onOpenSidebar}
-            className={`${isFullscreen ? 'flex' : 'lg:hidden'} p-2 text-slate-600 dark:text-slate-300 hover:text-[var(--mpcs-accent)] hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-colors cursor-pointer flex-shrink-0`}
+            className={`${isFullscreen ? 'flex' : 'lg:hidden'} p-1.5 sm:p-2 text-slate-600 dark:text-slate-300 hover:text-[var(--mpcs-accent)] hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-colors cursor-pointer flex-shrink-0`}
             title={t('nav.openSidebar')}
             aria-label="Toggle Sidebar Menu"
           >
@@ -148,11 +148,12 @@ export const Navbar: React.FC<NavbarProps> = ({
         <button
           type="button"
           onClick={onOpenCommandPalette}
-          className="flex items-center gap-2.5 w-full max-w-md px-3.5 py-2 text-xs text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/70 hover:bg-slate-200/70 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/70 rounded-xl transition-all shadow-2xs group cursor-pointer"
+          className="flex items-center gap-1.5 sm:gap-2.5 w-auto min-[420px]:w-full max-w-md px-2 sm:px-3.5 py-1.5 sm:py-2 text-xs text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/70 hover:bg-slate-200/70 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/70 rounded-xl transition-all shadow-2xs group cursor-pointer shrink min-w-0"
+          aria-label={t('navbar.searchShort')}
         >
           <Search className="w-4 h-4 text-slate-400 group-hover:text-[var(--mpcs-accent)] transition-colors flex-shrink-0" />
           <span className="flex-1 text-left hidden sm:inline truncate font-medium">{t('navbar.searchPlaceholder')}</span>
-          <span className="flex-1 text-left sm:hidden truncate font-medium">{t('navbar.searchShort')}</span>
+          <span className="flex-1 text-left hidden min-[420px]:inline sm:hidden truncate font-medium">{t('navbar.searchShort')}</span>
           <kbd className="hidden sm:inline-flex items-center gap-0.5 px-2 py-0.5 text-[10px] font-mono font-semibold text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md shadow-2xs">
             Ctrl K
           </kbd>
@@ -160,7 +161,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       </div>
 
       {/* Right controls zone */}
-      <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0 ml-2">
+      <div className="flex items-center gap-0.5 min-[360px]:gap-1 sm:gap-2 flex-shrink-0 ml-0.5 sm:ml-2">
         {/* Factory Live Clock */}
         <div className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 rounded-xl text-xs font-mono tabular-nums font-semibold text-slate-700 dark:text-slate-300 shadow-2xs">
           <Clock className="w-3.5 h-3.5 mpcs-accent-text" />
@@ -202,7 +203,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     language
                   )})`
             }
-            className={`group relative flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl border text-xs font-medium transition-all shadow-2xs cursor-pointer select-none ${
+            className={`group relative flex items-center gap-1 sm:gap-2 px-1.5 sm:px-3 py-1.5 rounded-xl border text-xs font-medium transition-all shadow-2xs cursor-pointer select-none ${
               !isConfigured
                 ? 'bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200/80 dark:hover:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200'
                 : isSyncPending
@@ -229,7 +230,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
 
             {/* Prominent Status Indicator Label & Glowing Dot */}
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1 sm:gap-1.5">
               {/* Dynamic status dot */}
               <span className="relative flex h-2 w-2 flex-shrink-0">
                 {!isConfigured ? (
@@ -248,7 +249,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </span>
 
               {/* Prominent Label */}
-              <span className="font-extrabold text-[11px] sm:text-xs tracking-tight whitespace-nowrap">
+              <span className="hidden min-[460px]:inline font-extrabold text-[11px] sm:text-xs tracking-tight whitespace-nowrap">
                 {!isConfigured ? 'Local DB' : isSyncPending ? 'Sync-Pending' : 'Sync-Success'}
               </span>
 
@@ -292,12 +293,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
         )}
 
-        {/* Share & Multi-Device Button */}
+        {/* Share & Multi-Device Button (hidden below 400px to keep header overflow-free; accessible in Settings & Ctrl+K) */}
         <button
           type="button"
           onClick={onOpenShare}
           title={t('navbar.shareTooltip')}
-          className="p-2 text-slate-600 dark:text-slate-300 hover:text-[var(--mpcs-accent)] hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-all cursor-pointer shrink-0"
+          className="hidden min-[400px]:flex p-1.5 sm:p-2 text-slate-600 dark:text-slate-300 hover:text-[var(--mpcs-accent)] hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-all cursor-pointer shrink-0"
           aria-label={t('navbar.shareTooltip')}
         >
           <Share2 className="w-4 h-4" />
@@ -319,12 +320,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           type="button"
           onClick={onOpenNotifications}
           title={t('navbar.notificationsTooltip')}
-          className="relative p-2 text-slate-600 dark:text-slate-300 hover:text-[var(--mpcs-accent)] hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl border border-transparent hover:border-slate-200 dark:border-slate-700 transition-all cursor-pointer"
+          className="relative p-1.5 sm:p-2 text-slate-600 dark:text-slate-300 hover:text-[var(--mpcs-accent)] hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl border border-transparent hover:border-slate-200 dark:border-slate-700 transition-all cursor-pointer shrink-0"
           aria-label={t('navbar.notificationsTooltip')}
         >
           <Bell className="w-4 h-4" />
           {unreadCount > 0 && (
-            <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full mpcs-accent-bg text-[10px] font-bold text-white shadow-xs">
+            <span className="absolute top-0.5 right-0.5 sm:top-1 sm:right-1 flex h-4 w-4 items-center justify-center rounded-full mpcs-accent-bg text-[10px] font-bold text-white shadow-xs">
               {unreadCount > 9 ? '9+' : unreadCount}
             </span>
           )}
@@ -344,7 +345,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             title={isFullscreen ? t('navbar.fullscreenTooltipExit') : t('navbar.fullscreenTooltipEnter')}
             aria-label={isFullscreen ? t('navbar.fullscreenTooltipExit') : t('navbar.fullscreenTooltipEnter')}
             aria-pressed={isFullscreen}
-            className={`group flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer shrink-0 shadow-2xs ${
+            className={`group flex items-center gap-1.5 px-1.5 sm:px-2.5 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer shrink-0 shadow-2xs ${
               isFullscreen
                 ? 'mpcs-accent-gradient text-white border-transparent ring-2 ring-[var(--mpcs-accent-border)]'
                 : 'bg-slate-50/90 dark:bg-slate-800/75 text-slate-700 dark:text-slate-200 border-slate-200/80 dark:border-slate-700/80 hover:border-[var(--mpcs-accent-border)] hover:text-[var(--mpcs-accent)] hover:bg-[var(--mpcs-accent-soft)]'
@@ -370,7 +371,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             type="button"
             onClick={onOpenProfile}
             title={t('nav.editProfileTooltip')}
-            className="flex items-center gap-2 p-1.5 sm:px-2.5 sm:py-1.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 transition-all group cursor-pointer shadow-2xs shrink-0"
+            className="flex items-center gap-2 p-0.5 min-[360px]:p-1 sm:px-2.5 sm:py-1.5 rounded-xl sm:rounded-2xl bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 transition-all group cursor-pointer shadow-2xs shrink-0"
           >
             <div className="relative flex-shrink-0">
               <div

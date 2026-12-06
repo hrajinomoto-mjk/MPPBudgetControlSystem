@@ -272,32 +272,32 @@ Demikian laporan ini disampaikan untuk diketahui. Terima kasih.
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 10 }}
         transition={{ duration: 0.2, ease: 'easeOut' }}
-        className="w-full max-w-2xl max-h-[92vh] bg-white dark:bg-[#0c1220] border border-slate-200/80 dark:border-slate-800 rounded-3xl shadow-[0_25px_60px_rgba(0,0,0,0.2),0_10px_25px_rgba(0,0,0,0.1)] dark:shadow-[0_25px_60px_rgba(0,0,0,0.8),0_0_40px_rgba(220,38,38,0.1)] ring-1 ring-slate-900/5 dark:ring-white/10 flex flex-col overflow-hidden"
+        className="w-full max-w-2xl max-h-[92dvh] bg-white dark:bg-[#0c1220] border border-slate-200/80 dark:border-slate-800 rounded-2xl sm:rounded-3xl shadow-[0_25px_60px_rgba(0,0,0,0.2),0_10px_25px_rgba(0,0,0,0.1)] dark:shadow-[0_25px_60px_rgba(0,0,0,0.8),0_0_40px_rgba(220,38,38,0.1)] ring-1 ring-slate-900/5 dark:ring-white/10 flex flex-col overflow-hidden"
       >
         {/* Top Header Banner with Ajinomoto Red Accent Line */}
-        <div className="relative border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-[#0d1527] p-5 sm:p-6">
+        <div className="relative border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-[#0d1527] p-4 sm:p-6 shrink-0">
           <div className="absolute top-0 left-0 right-0 h-1 mpcs-accent-gradient" />
           
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-1.5 flex items-center justify-center shadow-xs">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0 flex-1">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-1.5 flex items-center justify-center shadow-xs shrink-0">
                 <img
                   src="https://upload.wikimedia.org/wikipedia/commons/0/01/Ajinomoto_Group_Global_Brand_logo.png"
                   alt="Logo"
                   className="w-full h-full object-contain"
                 />
               </div>
-              <div>
-                <div className="flex items-center gap-2">
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                   <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md mpcs-accent-soft border font-mono">
                     {deptId}
                   </span>
-                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1">
-                    <Building2 className="w-3 h-3 mpcs-accent-text" />
+                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate">
+                    <Building2 className="w-3 h-3 mpcs-accent-text shrink-0" />
                     Pabrik Mojokerto
                   </span>
                 </div>
-                <h3 className="text-base font-extrabold text-slate-900 dark:text-slate-100 mt-0.5 tracking-tight">
+                <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-slate-100 mt-0.5 tracking-tight truncate">
                   Manpower Department Report
                 </h3>
               </div>
@@ -306,7 +306,7 @@ Demikian laporan ini disampaikan untuk diketahui. Terima kasih.
             <button
               type="button"
               onClick={onClose}
-              className="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              className="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
               title="Tutup"
             >
               <X className="w-5 h-5" />
@@ -315,7 +315,7 @@ Demikian laporan ini disampaikan untuk diketahui. Terima kasih.
         </div>
 
         {/* Scrollable Content Body */}
-        <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
           {/* Department Name & Period Hero Card */}
           <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 text-white dark:from-slate-900 dark:to-slate-950 shadow-md border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
@@ -378,36 +378,36 @@ Demikian laporan ini disampaikan untuk diketahui. Terima kasih.
           </div>
 
           {/* Regular Worker vs Outsource Breakdown Table */}
-          <div className="border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-2xs">
+          <div className="border border-slate-200 dark:border-slate-800 rounded-2xl overflow-x-auto shadow-2xs">
             <table className="w-full text-xs">
               <thead className="mpcs-table-head text-white font-bold">
                 <tr>
-                  <th className="p-3 text-left">Komponen Tenaga Kerja</th>
-                  <th className="p-3 text-center">Target Budget</th>
-                  <th className="p-3 text-center">Realisasi Actual</th>
-                  <th className="p-3 text-center">Variance</th>
+                  <th className="p-2.5 sm:p-3 text-left whitespace-nowrap">Komponen Tenaga Kerja</th>
+                  <th className="p-2.5 sm:p-3 text-center whitespace-nowrap">Target Budget</th>
+                  <th className="p-2.5 sm:p-3 text-center whitespace-nowrap">Realisasi Actual</th>
+                  <th className="p-2.5 sm:p-3 text-center whitespace-nowrap">Variance</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-800 dark:text-slate-200">
                 <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
-                  <td className="p-3 font-semibold flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-blue-500" />
+                  <td className="p-2.5 sm:p-3 font-semibold flex items-center gap-2 whitespace-nowrap">
+                    <span className="w-2 h-2 rounded-full bg-blue-500 shrink-0" />
                     Regular Worker (RW)
                   </td>
-                  <td className="p-3 text-center font-mono">{d.planRW}</td>
-                  <td className="p-3 text-center font-mono font-bold">{d.actualRW}</td>
-                  <td className={`p-3 text-center font-mono font-bold ${rwDiff > 0 ? 'text-red-500' : 'text-emerald-500'}`}>
+                  <td className="p-2.5 sm:p-3 text-center font-mono">{d.planRW}</td>
+                  <td className="p-2.5 sm:p-3 text-center font-mono font-bold">{d.actualRW}</td>
+                  <td className={`p-2.5 sm:p-3 text-center font-mono font-bold ${rwDiff > 0 ? 'text-red-500' : 'text-emerald-500'}`}>
                     {rwDiff > 0 ? '+' : ''}{rwDiff}
                   </td>
                 </tr>
                 <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
-                  <td className="p-3 font-semibold flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-amber-500" />
+                  <td className="p-2.5 sm:p-3 font-semibold flex items-center gap-2 whitespace-nowrap">
+                    <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
                     Outsourcing (OS)
                   </td>
-                  <td className="p-3 text-center font-mono">{d.planOS}</td>
-                  <td className="p-3 text-center font-mono font-bold">{d.actualOS}</td>
-                  <td className={`p-3 text-center font-mono font-bold ${osDiff > 0 ? 'text-red-500' : 'text-emerald-500'}`}>
+                  <td className="p-2.5 sm:p-3 text-center font-mono">{d.planOS}</td>
+                  <td className="p-2.5 sm:p-3 text-center font-mono font-bold">{d.actualOS}</td>
+                  <td className={`p-2.5 sm:p-3 text-center font-mono font-bold ${osDiff > 0 ? 'text-red-500' : 'text-emerald-500'}`}>
                     {osDiff > 0 ? '+' : ''}{osDiff}
                   </td>
                 </tr>
@@ -651,7 +651,7 @@ Demikian laporan ini disampaikan untuk diketahui. Terima kasih.
         </div>
 
         {/* Footer Actions */}
-        <div className="p-4 bg-slate-50 dark:bg-slate-900/80 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div className="p-3.5 sm:p-4 bg-slate-50 dark:bg-slate-900/80 border-t border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shrink-0">
           <div className="min-h-[20px]">
             <AnimatePresence>
               {downloadToast && (
@@ -668,7 +668,7 @@ Demikian laporan ini disampaikan untuk diketahui. Terima kasih.
             </AnimatePresence>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-2 w-full sm:w-auto">
             <button
               type="button"
               onClick={onClose}

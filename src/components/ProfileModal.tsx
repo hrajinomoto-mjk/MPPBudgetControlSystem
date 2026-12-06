@@ -149,20 +149,20 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
       />
 
       {/* Modal Card */}
-      <div className="relative w-full max-w-2xl bg-white dark:bg-[#0c1424] border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden z-10 animate-in zoom-in-95 duration-200 my-8">
+      <div className="relative w-full max-w-2xl max-h-[92dvh] flex flex-col bg-white dark:bg-[#0c1424] border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden z-10 animate-in zoom-in-95 duration-200 my-auto">
         {/* Header Visual Bar */}
-        <div className={`bg-gradient-to-r ${activeColorObj.gradient} p-6 text-white relative overflow-hidden`}>
+        <div className={`bg-gradient-to-r ${activeColorObj.gradient} p-4 sm:p-6 text-white relative overflow-hidden shrink-0`}>
           <div className="absolute right-0 top-0 translate-x-8 -translate-y-8 w-40 h-40 bg-white/10 rounded-full blur-2xl pointer-events-none" />
 
-          <div className="flex items-center justify-between relative z-10">
-            <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-xl font-black shadow-md">
+          <div className="flex items-center justify-between relative z-10 gap-2">
+            <div className="flex items-center gap-3 min-w-0 flex-1">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-lg sm:text-xl font-black shadow-md shrink-0">
                 {nama ? nama[0].toUpperCase() : 'U'}
               </div>
-              <div>
-                <h3 className="text-base font-bold tracking-tight">Edit Profil & Akun Pengguna</h3>
-                <p className="text-xs text-white/80 mt-0.5 flex items-center gap-2">
-                  <span>{user.userId}</span>
+              <div className="min-w-0 flex-1">
+                <h3 className="text-sm sm:text-base font-bold tracking-tight truncate">Edit Profil & Akun Pengguna</h3>
+                <p className="text-xs text-white/80 mt-0.5 flex flex-wrap items-center gap-1.5">
+                  <span className="truncate">{user.userId}</span>
                   <span>•</span>
                   <span className="bg-white/20 px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase">
                     {user.role} ACCESS
@@ -174,7 +174,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors"
+              className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors shrink-0 cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -182,7 +182,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
         </div>
 
         {/* Form Body */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 sm:space-y-5 flex-1 overflow-y-auto">
           {errorMsg && (
             <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/80 text-rose-700 dark:text-rose-300 text-xs font-semibold flex items-center gap-2">
               <Shield className="w-4 h-4 text-rose-500 flex-shrink-0" />
@@ -196,7 +196,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
               <Palette className="w-3.5 h-3.5 text-red-500" />
               Tema Avatar & Aksen Profil
             </label>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
               {AVATAR_COLORS.map((c) => (
                 <button
                   key={c.id}

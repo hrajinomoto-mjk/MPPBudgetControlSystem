@@ -68,22 +68,22 @@ export const RecipientDownloadModal: React.FC<RecipientDownloadModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200">
       <div
-        className="w-full max-w-lg bg-white dark:bg-[#0f172a] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col transition-all"
+        className="w-full max-w-lg max-h-[92dvh] bg-white dark:bg-[#0f172a] rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col transition-all"
         id="recipient-download-modal"
       >
         {/* Header Ribbon */}
-        <div className="mpcs-hero-gradient px-6 py-5 text-white flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20">
+        <div className="mpcs-hero-gradient px-4 sm:px-6 py-4 sm:py-5 text-white flex items-center justify-between gap-2 shrink-0">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
+            <div className="w-10 h-10 rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20 shrink-0">
               <FileText className="w-5 h-5 text-white" />
             </div>
-            <div>
-              <div className="text-[10.5px] uppercase font-bold tracking-widest text-white/80">
+            <div className="min-w-0">
+              <div className="text-[10.5px] uppercase font-bold tracking-widest text-white/80 truncate">
                 PT Ajinomoto Indonesia — Mojokerto Factory
               </div>
-              <h2 className="text-base font-black tracking-tight text-white">
+              <h2 className="text-sm sm:text-base font-black tracking-tight text-white truncate">
                 Unduh Dokumen Laporan Resmi
               </h2>
             </div>
@@ -91,7 +91,7 @@ export const RecipientDownloadModal: React.FC<RecipientDownloadModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-black/20 hover:bg-black/40 text-white flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full bg-black/20 hover:bg-black/40 text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer"
             title="Tutup"
           >
             <X className="w-4 h-4" />
@@ -99,7 +99,7 @@ export const RecipientDownloadModal: React.FC<RecipientDownloadModalProps> = ({
         </div>
 
         {/* Content Body */}
-        <div className="p-6 space-y-5">
+        <div className="p-4 sm:p-6 space-y-4 sm:space-y-5 flex-1 overflow-y-auto">
           {/* Status Badge */}
           <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300 text-xs">
             <div className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
@@ -124,14 +124,14 @@ export const RecipientDownloadModal: React.FC<RecipientDownloadModalProps> = ({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 pt-2 border-t border-slate-200/60 dark:border-slate-800 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200/60 dark:border-slate-800 text-xs">
               <div>
                 <span className="text-slate-400 block text-[11px]">Periode Laporan:</span>
                 <span className="font-semibold text-slate-700 dark:text-slate-300">
                   {monthLabel} {year} ({fyLabel})
                 </span>
               </div>
-              <div>
+              <div className="min-w-0">
                 <span className="text-slate-400 block text-[11px]">Nama Berkas:</span>
                 <span className="font-mono text-[11px] font-bold mpcs-accent-text truncate block">
                   {fileName}
@@ -139,13 +139,13 @@ export const RecipientDownloadModal: React.FC<RecipientDownloadModalProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-2 border-t border-slate-200/60 dark:border-slate-800 text-[11px] text-slate-500">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/60 dark:border-slate-800 text-[11px] text-slate-500">
               <span className="flex items-center gap-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                 Digital Signature Verified
               </span>
               <span className="flex items-center gap-1 font-semibold text-slate-700 dark:text-slate-300">
-                <Lock className="w-3 h-3 text-red-500" />
+                <Lock className="w-3 h-3 text-red-500 shrink-0" />
                 Confidential / Internal
               </span>
             </div>
@@ -156,10 +156,10 @@ export const RecipientDownloadModal: React.FC<RecipientDownloadModalProps> = ({
             <button
               type="button"
               onClick={handleReDownload}
-              className="w-full py-3 px-4 mpcs-accent-gradient text-white rounded-xl font-bold text-xs shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer"
+              className="w-full py-3 px-4 mpcs-accent-gradient text-white rounded-xl font-bold text-xs shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer min-w-0"
             >
-              <Download className="w-4 h-4" />
-              <span>Unduh Ulang Berkas PDF ({fileName})</span>
+              <Download className="w-4 h-4 shrink-0" />
+              <span className="truncate">Unduh Ulang Berkas PDF ({fileName})</span>
             </button>
 
             <button

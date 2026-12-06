@@ -261,13 +261,13 @@ export const CalendarHeatmap: React.FC<CalendarHeatmapProps> = ({
       initial={{ opacity: 0, y: 18, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.35 }}
-      className="p-5 rounded-3xl bg-white dark:bg-[#0c1220] border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-md transition-shadow space-y-4"
+      className="p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0c1220] border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-md transition-shadow space-y-4"
       data-no-translate="true"
     >
       {/* Top Header & Toggles */}
       <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
-        <div>
-          <div className="flex items-center gap-2">
+        <div className="min-w-0">
+          <div className="flex items-center gap-2 flex-wrap">
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider mpcs-accent-soft border">
               <Layers className="w-3 h-3" />
               {en ? '12-MONTH FISCAL HEATMAP MATRIX' : 'HEATMAP MATRIX 12 BULAN FISCAL'}
@@ -281,8 +281,8 @@ export const CalendarHeatmap: React.FC<CalendarHeatmapProps> = ({
                 : deptDisplayName}
             </span>
           </div>
-          <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2 mt-1">
-            <Calendar className="w-5 h-5 mpcs-accent-text" />
+          <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2 mt-1">
+            <Calendar className="w-4 h-4 sm:w-5 sm:h-5 mpcs-accent-text shrink-0" />
             <span>
               {en
                 ? 'Monthly Department Variance Heatmap Matrix (12 FY)'
@@ -305,14 +305,14 @@ export const CalendarHeatmap: React.FC<CalendarHeatmapProps> = ({
 
           {/* Sort Dropdown */}
           {!isDeptUser && (
-            <div className="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/90 rounded-xl text-xs shadow-2xs">
-              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-bold hidden sm:inline">
+            <div className="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/90 rounded-xl text-xs shadow-2xs flex-1 sm:flex-initial min-w-0">
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-bold hidden sm:inline shrink-0">
                 {en ? 'Sort by:' : 'Urutkan:'}
               </span>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="bg-transparent font-bold text-slate-900 dark:text-slate-100 cursor-pointer focus:outline-none"
+                className="w-full min-w-0 truncate bg-transparent font-bold text-slate-900 dark:text-slate-100 cursor-pointer focus:outline-none"
               >
                 <option value="VARIANCE_DESC" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-semibold py-1">
                   {en ? 'Highest Variance (Surplus)' : 'Variansi Tertinggi (Surplus)'}
@@ -360,19 +360,19 @@ export const CalendarHeatmap: React.FC<CalendarHeatmapProps> = ({
         >
           {/* Matrix Intelligence Metric Cards */}
           {matrixStats && (
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
               {matrixStats.isDeptMode ? (
                 <>
                   {/* Peak Month Variance */}
-                  <div className="p-3.5 rounded-2xl bg-gradient-to-br from-rose-50 to-red-50/40 dark:from-rose-950/30 dark:to-red-900/10 border border-rose-200 dark:border-rose-800/60 shadow-2xs">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-rose-700 dark:text-rose-300 uppercase">
+                  <div className="p-3 sm:p-3.5 rounded-2xl bg-gradient-to-br from-rose-50 to-red-50/40 dark:from-rose-950/30 dark:to-red-900/10 border border-rose-200 dark:border-rose-800/60 shadow-2xs min-w-0">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-[10px] font-bold text-rose-700 dark:text-rose-300 uppercase truncate">
                         {en ? 'Peak FY GAP Month' : 'Bulan Puncak GAP FY'}
                       </span>
-                      <Flame className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
+                      <Flame className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 shrink-0" />
                     </div>
-                    <div className="flex items-baseline gap-1 mt-1">
-                      <span className="text-base font-extrabold text-slate-900 dark:text-white font-mono">
+                    <div className="flex items-baseline gap-1 flex-wrap mt-1">
+                      <span className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white font-mono">
                         {localizeMonthName(matrixStats.peakMonthName)}
                       </span>
                       <span className="text-xs font-bold text-rose-600 dark:text-rose-400 font-mono">
@@ -386,15 +386,15 @@ export const CalendarHeatmap: React.FC<CalendarHeatmapProps> = ({
                   </div>
 
                   {/* Average FY Variance */}
-                  <div className="p-3.5 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50/40 dark:from-amber-950/30 dark:to-orange-900/10 border border-amber-200 dark:border-amber-800/60 shadow-2xs">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-amber-700 dark:text-amber-300 uppercase">
+                  <div className="p-3 sm:p-3.5 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50/40 dark:from-amber-950/30 dark:to-orange-900/10 border border-amber-200 dark:border-amber-800/60 shadow-2xs min-w-0">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-[10px] font-bold text-amber-700 dark:text-amber-300 uppercase truncate">
                         {en ? 'FY Average Variance' : 'Rata-Rata Variansi FY'}
                       </span>
-                      <BarChart3 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+                      <BarChart3 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                     </div>
-                    <div className="flex items-baseline gap-1 mt-1">
-                      <span className="text-base font-extrabold text-slate-900 dark:text-white font-mono">
+                    <div className="flex items-baseline gap-1 flex-wrap mt-1">
+                      <span className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white font-mono">
                         {matrixStats.avgVariance >= 0 ? '+' : ''}{matrixStats.avgVariance}
                       </span>
                       <span className="text-xs text-slate-500 font-sans">
@@ -407,15 +407,15 @@ export const CalendarHeatmap: React.FC<CalendarHeatmapProps> = ({
                   </div>
 
                   {/* Average Achievement */}
-                  <div className="p-3.5 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50/40 dark:from-emerald-950/30 dark:to-teal-900/10 border border-emerald-200 dark:border-emerald-800/60 shadow-2xs">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 uppercase">
+                  <div className="p-3 sm:p-3.5 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50/40 dark:from-emerald-950/30 dark:to-teal-900/10 border border-emerald-200 dark:border-emerald-800/60 shadow-2xs min-w-0">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 uppercase truncate">
                         {en ? 'Average Achievement' : 'Rata-Rata Pencapaian'}
                       </span>
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                     </div>
                     <div className="flex items-baseline gap-1 mt-1">
-                      <span className="text-base font-extrabold text-emerald-700 dark:text-emerald-400 font-mono">
+                      <span className="text-sm sm:text-base font-extrabold text-emerald-700 dark:text-emerald-400 font-mono">
                         {matrixStats.avgAchievement.toFixed(1)}%
                       </span>
                     </div>
@@ -425,12 +425,12 @@ export const CalendarHeatmap: React.FC<CalendarHeatmapProps> = ({
                   </div>
 
                   {/* Allocation Status */}
-                  <div className="p-3.5 rounded-2xl bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-800/40 dark:to-slate-800/20 border border-slate-200 dark:border-slate-700 shadow-2xs">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-slate-700 dark:text-slate-300 uppercase">
+                  <div className="p-3 sm:p-3.5 rounded-2xl bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-800/40 dark:to-slate-800/20 border border-slate-200 dark:border-slate-700 shadow-2xs min-w-0">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-[10px] font-bold text-slate-700 dark:text-slate-300 uppercase truncate">
                         {en ? 'Annual Allocation Status' : 'Status Alokasi Tahunan'}
                       </span>
-                      <Users className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
+                      <Users className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400 shrink-0" />
                     </div>
                     <div className="mt-1">
                       {getStatusBadge(matrixStats.overallStatus)}
@@ -443,15 +443,15 @@ export const CalendarHeatmap: React.FC<CalendarHeatmapProps> = ({
               ) : (
                 <>
                   {/* Peak Month Variance */}
-                  <div className="p-3.5 rounded-2xl bg-gradient-to-br from-rose-50 to-red-50/40 dark:from-rose-950/30 dark:to-red-900/10 border border-rose-200 dark:border-rose-800/60 shadow-2xs">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-rose-700 dark:text-rose-300 uppercase">
+                  <div className="p-3 sm:p-3.5 rounded-2xl bg-gradient-to-br from-rose-50 to-red-50/40 dark:from-rose-950/30 dark:to-red-900/10 border border-rose-200 dark:border-rose-800/60 shadow-2xs min-w-0">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-[10px] font-bold text-rose-700 dark:text-rose-300 uppercase truncate">
                         {en ? 'Peak GAP Month' : 'Bulan Puncak GAP'}
                       </span>
-                      <Flame className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
+                      <Flame className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 shrink-0" />
                     </div>
-                    <div className="flex items-baseline gap-1 mt-1">
-                      <span className="text-base font-extrabold text-slate-900 dark:text-white font-mono">
+                    <div className="flex items-baseline gap-1 flex-wrap mt-1">
+                      <span className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white font-mono">
                         {localizeMonthName(matrixStats.peakMonth?.monthName || '')}
                       </span>
                       <span className="text-xs font-bold text-rose-600 dark:text-rose-400 font-mono">
@@ -465,14 +465,14 @@ export const CalendarHeatmap: React.FC<CalendarHeatmapProps> = ({
                   </div>
 
                   {/* Top Surplus Department */}
-                  <div className="p-3.5 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50/40 dark:from-amber-950/30 dark:to-orange-900/10 border border-amber-200 dark:border-amber-800/60 shadow-2xs">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-amber-700 dark:text-amber-300 uppercase">
+                  <div className="p-3 sm:p-3.5 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50/40 dark:from-amber-950/30 dark:to-orange-900/10 border border-amber-200 dark:border-amber-800/60 shadow-2xs min-w-0">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-[10px] font-bold text-amber-700 dark:text-amber-300 uppercase truncate">
                         {en ? 'Highest Average Surplus' : 'Surplus Rata-Rata Tertinggi'}
                       </span>
-                      <BarChart3 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+                      <BarChart3 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                     </div>
-                    <div className="flex items-baseline gap-1 mt-1">
+                    <div className="flex items-baseline gap-1 mt-1 min-w-0">
                       <span className="text-sm font-extrabold text-slate-900 dark:text-white truncate">
                         {matrixStats.topSurplusDept?.deptName || '-'}
                       </span>
@@ -485,14 +485,14 @@ export const CalendarHeatmap: React.FC<CalendarHeatmapProps> = ({
                   </div>
 
                   {/* Most Stable Department */}
-                  <div className="p-3.5 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50/40 dark:from-emerald-950/30 dark:to-teal-900/10 border border-emerald-200 dark:border-emerald-800/60 shadow-2xs">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 uppercase">
+                  <div className="p-3 sm:p-3.5 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50/40 dark:from-emerald-950/30 dark:to-teal-900/10 border border-emerald-200 dark:border-emerald-800/60 shadow-2xs min-w-0">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 uppercase truncate">
                         {en ? 'Most Stable Department' : 'Departemen Paling Stabil'}
                       </span>
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                     </div>
-                    <div className="flex items-baseline gap-1 mt-1">
+                    <div className="flex items-baseline gap-1 mt-1 min-w-0">
                       <span className="text-sm font-extrabold text-slate-900 dark:text-white truncate">
                         {matrixStats.mostStableDept?.deptName || '-'}
                       </span>
@@ -505,15 +505,15 @@ export const CalendarHeatmap: React.FC<CalendarHeatmapProps> = ({
                   </div>
 
                   {/* Factory Average Variance */}
-                  <div className="p-3.5 rounded-2xl bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-800/40 dark:to-slate-800/20 border border-slate-200 dark:border-slate-700 shadow-2xs">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-slate-700 dark:text-slate-300 uppercase">
+                  <div className="p-3 sm:p-3.5 rounded-2xl bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-800/40 dark:to-slate-800/20 border border-slate-200 dark:border-slate-700 shadow-2xs min-w-0">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-[10px] font-bold text-slate-700 dark:text-slate-300 uppercase truncate">
                         {en ? 'Factory Average Variance' : 'Rata-Rata Variansi Pabrik'}
                       </span>
-                      <Users className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
+                      <Users className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400 shrink-0" />
                     </div>
-                    <div className="flex items-baseline gap-1 mt-1">
-                      <span className="text-base font-extrabold text-slate-900 dark:text-white font-mono">
+                    <div className="flex items-baseline gap-1 flex-wrap mt-1">
+                      <span className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white font-mono">
                         {(matrixStats.avgFactoryVariance || 0) >= 0 ? '+' : ''}
                         {matrixStats.avgFactoryVariance}
                       </span>
@@ -534,13 +534,13 @@ export const CalendarHeatmap: React.FC<CalendarHeatmapProps> = ({
 
           {/* Interactive Matrix Table */}
           <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs text-slate-500">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs text-slate-500">
               <span>
                 {en
                   ? 'Click any month cell to inspect Regular & Outsource Manpower breakdown details.'
                   : 'Klik pada sel bulan manapun untuk membuka detail rincian Manpower Regular & OS.'}
               </span>
-              <span className="font-mono text-[11px] font-medium">
+              <span className="font-mono text-[11px] font-medium shrink-0">
                 {en
                   ? `${deptMatrixData.length} Department${deptMatrixData.length === 1 ? '' : 's'} ${
                       isDeptUser ? '(Authorized by Account)' : 'displayed'
@@ -555,7 +555,7 @@ export const CalendarHeatmap: React.FC<CalendarHeatmapProps> = ({
               <table className="w-full text-xs text-left">
                 <thead className="bg-slate-100 dark:bg-[#111a2e] text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
                   <tr>
-                    <th className="py-3 px-3.5 whitespace-nowrap sticky left-0 bg-slate-100 dark:bg-[#111a2e] z-10 border-r border-slate-200 dark:border-slate-700">
+                    <th className="py-3 px-2.5 sm:px-3.5 whitespace-nowrap sticky left-0 max-w-[138px] sm:max-w-[210px] lg:max-w-none bg-slate-100 dark:bg-[#111a2e] z-10 border-r border-slate-200 dark:border-slate-700">
                       {en ? 'Department' : 'Departemen'}
                     </th>
                     {(en
@@ -599,26 +599,26 @@ export const CalendarHeatmap: React.FC<CalendarHeatmapProps> = ({
                           isSelectedDept ? 'mpcs-accent-soft ring-1 ring-inset ring-[var(--mpcs-accent-border)]' : ''
                         }`}
                       >
-                        <td className="py-2.5 px-3.5 whitespace-nowrap font-sans font-semibold text-slate-800 dark:text-slate-200 sticky left-0 bg-white dark:bg-[#0c1220] z-10 border-r border-slate-200 dark:border-slate-800">
-                          <div className="flex items-center justify-between gap-2">
-                            <div className="flex items-center gap-1.5">
+                        <td className="py-2.5 px-2.5 sm:px-3.5 whitespace-nowrap font-sans font-semibold text-slate-800 dark:text-slate-200 sticky left-0 max-w-[138px] sm:max-w-[210px] lg:max-w-none bg-white dark:bg-[#0c1220] z-10 border-r border-slate-200 dark:border-slate-800">
+                          <div className="flex items-center justify-between gap-1.5 min-w-0">
+                            <div className="flex items-center gap-1.5 min-w-0">
                               {onSelectDept ? (
                                 <button
                                   type="button"
                                   onClick={() => onSelectDept(dept.deptId)}
-                                  className="hover:text-[var(--mpcs-accent)] cursor-pointer text-left font-bold transition-colors"
+                                  className="hover:text-[var(--mpcs-accent)] cursor-pointer text-left font-bold transition-colors truncate min-w-0"
                                   title={en ? 'Click to focus filter on this department' : 'Klik untuk filter fokus ke departemen ini'}
                                 >
-                                  <span>{dept.deptName}</span>
+                                  <span className="truncate block">{dept.deptName}</span>
                                 </button>
                               ) : (
-                                <span>{dept.deptName}</span>
+                                <span className="truncate">{dept.deptName}</span>
                               )}
-                              <span className="text-[10px] text-slate-400 font-mono">({dept.deptId})</span>
+                              <span className="hidden sm:inline text-[10px] text-slate-400 font-mono shrink-0">({dept.deptId})</span>
                             </div>
 
                             {onSelectDept && isSelectedDept && (
-                              <span className="text-[9px] px-1.5 py-0.5 rounded mpcs-accent-gradient text-white font-bold uppercase">
+                              <span className="text-[9px] px-1.5 py-0.5 rounded mpcs-accent-gradient text-white font-bold uppercase shrink-0">
                                 {en ? 'Focus' : 'Fokus'}
                               </span>
                             )}
@@ -741,12 +741,12 @@ export const CalendarHeatmap: React.FC<CalendarHeatmapProps> = ({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.92, y: 10 }}
               transition={{ duration: 0.2 }}
-              className="w-full max-w-md bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl space-y-5"
+              className="w-full max-w-md max-h-[90dvh] overflow-y-auto bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-2xl space-y-4 sm:space-y-5"
             >
               {/* Modal Header */}
-              <div className="flex items-start justify-between">
-                <div>
-                  <div className="flex items-center gap-2">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
                     <span className="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-300 font-mono">
                       {localizeMonthName(selectedCell.monthName)} {selectedCell.calendarYear}
                     </span>
@@ -836,7 +836,7 @@ export const CalendarHeatmap: React.FC<CalendarHeatmapProps> = ({
               </div>
 
               {/* Action Buttons */}
-              <div className="flex items-center gap-2 pt-2">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-2">
                 {onSelectDept && !isDeptUser && (
                   <button
                     type="button"
@@ -846,7 +846,7 @@ export const CalendarHeatmap: React.FC<CalendarHeatmapProps> = ({
                     }}
                     className="flex-1 py-2.5 px-4 rounded-xl mpcs-accent-gradient text-white text-xs font-bold shadow-md transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                   >
-                    <Building2 className="w-4 h-4" />
+                    <Building2 className="w-4 h-4 shrink-0" />
                     <span>
                       {en ? 'Focus Dashboard on This Department' : 'Fokuskan Dashboard ke Departemen Ini'}
                     </span>

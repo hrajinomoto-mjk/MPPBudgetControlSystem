@@ -511,29 +511,29 @@ export const ExecutivePresentationModal: React.FC<ExecutivePresentationModalProp
       {/* ----------------------------------------------------------- */}
       {/* TOP HEADER PRESENTATION BAR                                  */}
       {/* ----------------------------------------------------------- */}
-      <header className="h-16 px-5 sm:px-8 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0 bg-white/95 dark:bg-[#090e1a]/95 backdrop-blur-md shadow-xs">
+      <header className="min-h-14 sm:h-16 px-3 sm:px-8 py-2.5 sm:py-0 border-b border-slate-200 dark:border-slate-800 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 shrink-0 bg-white/95 dark:bg-[#090e1a]/95 backdrop-blur-md shadow-xs">
         {/* Left: Ajinomoto Brand & Title */}
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200/80 dark:border-red-800/60 flex items-center justify-center p-1.5 shadow-xs">
+        <div className="flex items-center gap-2.5 sm:gap-4 min-w-0 flex-1">
+          <div className="flex items-center gap-2.5 min-w-0 flex-1">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200/80 dark:border-red-800/60 flex items-center justify-center p-1.5 shadow-xs shrink-0">
               <img
                 src="https://upload.wikimedia.org/wikipedia/commons/0/01/Ajinomoto_Group_Global_Brand_logo.png"
                 alt="Ajinomoto Brand"
                 className="w-full h-full object-contain"
               />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="px-2 py-0.5 rounded-sm mpcs-accent-gradient text-white text-[10px] font-extrabold tracking-wider uppercase">
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <span className="px-2 py-0.5 rounded-sm mpcs-accent-gradient text-white text-[9.5px] sm:text-[10px] font-extrabold tracking-wider uppercase shrink-0">
                   BOARD OF DIRECTORS
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10.5px] font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] sm:text-[10.5px] font-bold shrink-0">
                   SLIDE {currentSlide} / 5
                 </span>
               </div>
-              <h1 className="text-sm font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-2 mt-0.5">
-                Executive Board Meeting Presentation Deck
-                <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden md:inline">
+              <h1 className="text-xs sm:text-sm font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-2 mt-0.5 truncate">
+                <span className="truncate">Executive Board Meeting Presentation Deck</span>
+                <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden md:inline shrink-0">
                   {en
                     ? `• PT Ajinomoto Indonesia • Mojokerto Factory • Full ${formatFiscalYearLabel(selectedFiscalYear)}`
                     : `• PT Ajinomoto Indonesia • Pabrik Mojokerto • ${formatFiscalYearLabel(selectedFiscalYear)} Penuh`}
@@ -544,10 +544,10 @@ export const ExecutivePresentationModal: React.FC<ExecutivePresentationModalProp
         </div>
 
         {/* Right: Controls & Speaker Tools */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-3 flex-wrap sm:flex-nowrap shrink-0">
           {/* Live Presentation Stopwatch */}
           <div
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 text-slate-700 dark:text-slate-200 text-xs font-mono font-bold shadow-xs cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
+            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 text-slate-700 dark:text-slate-200 text-xs font-mono font-bold shadow-xs cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
             onClick={() => setIsTimerRunning(!isTimerRunning)}
             title={
               en
@@ -578,7 +578,7 @@ export const ExecutivePresentationModal: React.FC<ExecutivePresentationModalProp
           <button
             type="button"
             onClick={() => setIsLocalDark(!isLocalDark)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700/60 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-all cursor-pointer shadow-xs"
+            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700/60 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-all cursor-pointer shadow-xs"
             title={en ? 'Toggle Dark/Light Theme (Key T)' : 'Ubah Tema Gelap/Terang (Tombol T)'}
           >
             {isLocalDark ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5 text-slate-600" />}
@@ -591,7 +591,7 @@ export const ExecutivePresentationModal: React.FC<ExecutivePresentationModalProp
           <button
             type="button"
             onClick={() => setShowNotes(!showNotes)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer shadow-xs ${
+            className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer shadow-xs ${
               showNotes
                 ? 'mpcs-accent-soft border'
                 : 'bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 border-slate-200/80 dark:border-slate-700/60 text-slate-700 dark:text-slate-200'
@@ -649,7 +649,7 @@ export const ExecutivePresentationModal: React.FC<ExecutivePresentationModalProp
       {/* ----------------------------------------------------------- */}
       {/* SLIDE SELECTION TABS                                         */}
       {/* ----------------------------------------------------------- */}
-      <div className="px-5 sm:px-8 py-2.5 bg-slate-100/70 dark:bg-[#070b14]/70 border-b border-slate-200/80 dark:border-slate-800/80 flex items-center gap-2 overflow-x-auto shrink-0 scrollbar-none">
+      <div className="px-3 sm:px-8 py-2 sm:py-2.5 bg-slate-100/70 dark:bg-[#070b14]/70 border-b border-slate-200/80 dark:border-slate-800/80 flex items-center gap-2 overflow-x-auto shrink-0 scrollbar-none">
         {slideTabs.map((tab) => {
           const isActive = currentSlide === tab.num;
           return (
@@ -657,7 +657,7 @@ export const ExecutivePresentationModal: React.FC<ExecutivePresentationModalProp
               key={tab.num}
               type="button"
               onClick={() => setCurrentSlide(tab.num)}
-              className={`flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl border text-left transition-all shrink-0 cursor-pointer ${
+              className={`flex items-center gap-2.5 px-3 sm:px-3.5 py-1.5 rounded-xl border text-left transition-all shrink-0 cursor-pointer ${
                 isActive
                   ? 'mpcs-accent-gradient text-white border-transparent shadow-md'
                   : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
@@ -684,7 +684,7 @@ export const ExecutivePresentationModal: React.FC<ExecutivePresentationModalProp
       {/* ----------------------------------------------------------- */}
       {/* MAIN SLIDE CONTENT CANVAS                                   */}
       {/* ----------------------------------------------------------- */}
-      <div className="flex-1 overflow-y-auto p-5 sm:p-8 lg:p-10 flex flex-col justify-between relative">
+      <div className="flex-1 overflow-y-auto p-3.5 sm:p-8 lg:p-10 flex flex-col justify-between relative">
         <div className="max-w-6xl w-full mx-auto space-y-6">
           {/* ======================================================== */}
           {/* SLIDE 1: MACRO WORKFORCE PLAN & REALIZATION              */}
@@ -801,14 +801,16 @@ export const ExecutivePresentationModal: React.FC<ExecutivePresentationModalProp
               </div>
 
               {/* Progress Corridor Box */}
-              <div className="p-6 rounded-3xl bg-white dark:bg-[#0c1424] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+              <div className="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0c1424] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                      <ShieldCheck className="w-5 h-5 text-emerald-500" />
-                      {en
-                        ? 'Quota Fulfillment Evaluation & Factory Operational Tolerance Corridor'
-                        : 'Evaluasi Pemenuhan Kuota & Koridor Toleransi Operasional Pabrik'}
+                    <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                      <ShieldCheck className="w-5 h-5 text-emerald-500 shrink-0" />
+                      <span>
+                        {en
+                          ? 'Quota Fulfillment Evaluation & Factory Operational Tolerance Corridor'
+                          : 'Evaluasi Pemenuhan Kuota & Koridor Toleransi Operasional Pabrik'}
+                      </span>
                     </h3>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                       {en
@@ -816,14 +818,14 @@ export const ExecutivePresentationModal: React.FC<ExecutivePresentationModalProp
                         : 'Kapasitas tenaga kerja dijaga dalam koridor optimal 95%–105% guna mencegah kekurangan personel maupun beban lembur.'}
                     </p>
                   </div>
-                  <div className="px-3.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-black tracking-wider uppercase shrink-0">
+                  <div className="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[11px] sm:text-xs font-black tracking-wider uppercase shrink-0 self-start sm:self-auto">
                     {en ? 'CAPACITY: STABLE & SUFFICIENT' : 'KAPASITAS: STABIL & TERCUKUPI'}
                   </div>
                 </div>
 
                 {/* Visual Progress Bar with Corridor Target */}
                 <div className="space-y-2 pt-2">
-                  <div className="flex justify-between text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  <div className="flex flex-wrap justify-between gap-1.5 text-[11px] sm:text-xs font-semibold text-slate-600 dark:text-slate-300">
                     <span>
                       {en ? 'Current Fulfillment: ' : 'Pemenuhan Saat Ini: '}
                       <strong className="text-indigo-600 dark:text-indigo-400">{metrics.fulfillmentRate}%</strong>
@@ -967,7 +969,7 @@ export const ExecutivePresentationModal: React.FC<ExecutivePresentationModalProp
 
               {/* Departments Table */}
               <div className="rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-[#0c1424] shadow-sm">
-                <div className="px-5 py-3 bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
+                <div className="px-3.5 sm:px-5 py-3 bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex flex-wrap justify-between items-center gap-1.5">
                   <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                     {en
                       ? 'Production Lines & Key Support Departments Performance'
@@ -993,23 +995,23 @@ export const ExecutivePresentationModal: React.FC<ExecutivePresentationModalProp
                   ).map((item, idx) => (
                     <div
                       key={item.deptId || idx}
-                      className="px-5 py-3.5 flex items-center justify-between text-xs hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors"
+                      className="px-3.5 sm:px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors"
                     >
-                      <div className="flex items-center gap-3">
-                        <span className="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono text-[11px] font-bold flex items-center justify-center">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono text-[11px] font-bold flex items-center justify-center shrink-0">
                           {idx + 1}
                         </span>
-                        <div>
-                          <div className="font-bold text-slate-800 dark:text-slate-200">{item.deptName}</div>
+                        <div className="min-w-0">
+                          <div className="font-bold text-slate-800 dark:text-slate-200 truncate">{item.deptName}</div>
                           <div className="text-[10.5px] text-slate-500 dark:text-slate-400 font-mono">{item.deptId}</div>
                         </div>
                       </div>
-                      <div className="flex items-center gap-6">
-                        <div className="text-right">
+                      <div className="flex items-center justify-between sm:justify-end gap-3 sm:gap-6">
+                        <div className="text-left sm:text-right">
                           <span className="text-[10px] text-slate-400 block uppercase font-semibold">
                             {en ? 'Plan vs Actual' : 'Plan vs Real'}
                           </span>
-                          <span className="font-bold text-slate-700 dark:text-slate-200">
+                          <span className="font-bold text-slate-700 dark:text-slate-200 tabular-nums">
                             {item.plan} MP <span className="text-slate-400 font-normal">→</span> {item.actual} MP
                           </span>
                         </div>
@@ -1017,7 +1019,7 @@ export const ExecutivePresentationModal: React.FC<ExecutivePresentationModalProp
                           <span className="text-[10px] text-slate-400 block uppercase font-semibold">
                             {en ? 'Compliance' : 'Kepatuhan'}
                           </span>
-                          <span className="font-black text-indigo-600 dark:text-indigo-400">
+                          <span className="font-black text-indigo-600 dark:text-indigo-400 tabular-nums">
                             {Number(item.achievement).toFixed(1)}%
                           </span>
                         </div>
@@ -1065,22 +1067,22 @@ export const ExecutivePresentationModal: React.FC<ExecutivePresentationModalProp
               </div>
 
               {/* Visual Split Cards */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                 {/* Regular Worker */}
-                <div className="p-6 rounded-3xl mpcs-accent-soft border shadow-sm space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="px-3 py-1 rounded-full mpcs-accent-gradient text-white text-xs font-black tracking-wider uppercase">
+                <div className="p-4 sm:p-6 rounded-2xl sm:rounded-3xl mpcs-accent-soft border shadow-sm space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="px-3 py-1 rounded-full mpcs-accent-gradient text-white text-[10.5px] sm:text-xs font-black tracking-wider uppercase">
                       REGULAR WORKER (RW) • CORE TALENT
                     </span>
-                    <Users className="w-5 h-5 mpcs-accent-text" />
+                    <Users className="w-5 h-5 mpcs-accent-text shrink-0" />
                   </div>
-                  <div className="text-3xl lg:text-4xl font-black text-slate-900 dark:text-white">
+                  <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 dark:text-white">
                     {metrics.rwRatio.toFixed(1)}%{' '}
-                    <span className="text-lg font-semibold text-slate-500 dark:text-slate-300">
+                    <span className="text-base sm:text-lg font-semibold text-slate-500 dark:text-slate-300">
                       {en ? 'Core Share' : 'Porsi Inti'}
                     </span>
                   </div>
-                  <div className="pt-2 border-t border-[var(--mpcs-accent-border)] text-xs font-semibold text-slate-700 dark:text-slate-300 flex justify-between">
+                  <div className="pt-2 border-t border-[var(--mpcs-accent-border)] text-xs font-semibold text-slate-700 dark:text-slate-300 flex justify-between gap-2">
                     <span>{en ? 'Actual RW Realization:' : 'Realisasi RW Aktual:'}</span>
                     <strong className="mpcs-accent-text font-bold">
                       {metrics.totalActualRW.toLocaleString(locale)} {en ? 'Employees' : 'Karyawan'}
@@ -1089,20 +1091,20 @@ export const ExecutivePresentationModal: React.FC<ExecutivePresentationModalProp
                 </div>
 
                 {/* Outsource */}
-                <div className="p-6 rounded-3xl bg-gradient-to-br from-blue-50/80 to-indigo-50/30 dark:from-blue-950/30 dark:to-slate-900 border border-blue-200 dark:border-blue-900/60 shadow-sm space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-black tracking-wider uppercase">
+                <div className="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-blue-50/80 to-indigo-50/30 dark:from-blue-950/30 dark:to-slate-900 border border-blue-200 dark:border-blue-900/60 shadow-sm space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="px-3 py-1 rounded-full bg-blue-600 text-white text-[10.5px] sm:text-xs font-black tracking-wider uppercase">
                       OUTSOURCE (OS) • FLEXIBLE CAPEX/OPEX
                     </span>
-                    <Layers className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                    <Layers className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" />
                   </div>
-                  <div className="text-3xl lg:text-4xl font-black text-slate-900 dark:text-white">
+                  <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 dark:text-white">
                     {metrics.osRatio.toFixed(1)}%{' '}
-                    <span className="text-lg font-semibold text-slate-500 dark:text-slate-300">
+                    <span className="text-base sm:text-lg font-semibold text-slate-500 dark:text-slate-300">
                       {en ? 'Adaptive Share' : 'Porsi Adaptif'}
                     </span>
                   </div>
-                  <div className="pt-2 border-t border-blue-200/60 dark:border-blue-900/40 text-xs font-semibold text-slate-700 dark:text-slate-300 flex justify-between">
+                  <div className="pt-2 border-t border-blue-200/60 dark:border-blue-900/40 text-xs font-semibold text-slate-700 dark:text-slate-300 flex justify-between gap-2">
                     <span>{en ? 'Actual OS Realization:' : 'Realisasi OS Aktual:'}</span>
                     <strong className="text-blue-600 dark:text-blue-400 font-bold">
                       {metrics.totalActualOS.toLocaleString(locale)} {en ? 'Personnel' : 'Personel'}
@@ -1162,7 +1164,7 @@ export const ExecutivePresentationModal: React.FC<ExecutivePresentationModalProp
               </div>
 
               {/* Fiscal 12 Months Visual Bar Timeline */}
-              <div className="p-6 rounded-3xl bg-white dark:bg-[#0c1424] border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+              <div className="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0c1424] border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 text-xs">
                   <span className="font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                     {en
@@ -1180,11 +1182,11 @@ export const ExecutivePresentationModal: React.FC<ExecutivePresentationModalProp
                   </span>
                 </div>
 
-                <div className="grid grid-cols-6 sm:grid-cols-12 gap-2 pt-2">
+                <div className="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-12 gap-2 pt-2">
                   {monthlyPacing.map((item) => (
                     <div
                       key={item.fm}
-                      className={`p-3 rounded-2xl border text-center transition-all ${
+                      className={`p-2.5 sm:p-3 rounded-2xl border text-center transition-all ${
                         item.isCurrentSelection
                           ? 'mpcs-accent-soft mpcs-accent-ring shadow-sm'
                           : item.active
@@ -1193,9 +1195,9 @@ export const ExecutivePresentationModal: React.FC<ExecutivePresentationModalProp
                       }`}
                     >
                       <span className="text-[10px] font-bold text-slate-400 block">{item.q}</span>
-                      <div className="text-sm font-black text-slate-800 dark:text-slate-200 mt-0.5">{item.m}</div>
+                      <div className="text-xs sm:text-sm font-black text-slate-800 dark:text-slate-200 mt-0.5">{item.m}</div>
                       <div
-                        className={`text-[11px] font-extrabold mt-1.5 ${
+                        className={`text-[11px] font-extrabold mt-1.5 tabular-nums ${
                           item.isCurrentSelection
                             ? 'mpcs-accent-text font-black'
                             : item.active

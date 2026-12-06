@@ -84,13 +84,13 @@ export const DepartmentCardsDeck: React.FC<DepartmentCardsDeckProps> = ({
       initial={{ opacity: 0, y: 18, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.35 }}
-      className="p-5 rounded-3xl bg-white dark:bg-[#0c1220] border border-slate-200 dark:border-slate-800 shadow-xs space-y-4"
+      className="p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0c1220] border border-slate-200 dark:border-slate-800 shadow-xs space-y-4"
       data-no-translate="true"
     >
       {/* Header & Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
-        <div>
-          <div className="flex items-center gap-2">
+        <div className="min-w-0">
+          <div className="flex items-center gap-2 flex-wrap">
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider mpcs-accent-soft border">
               <Sparkles className="w-3 h-3 text-amber-500" />
               {en
@@ -111,8 +111,8 @@ export const DepartmentCardsDeck: React.FC<DepartmentCardsDeckProps> = ({
                 : `${items.length} Departemen Pabrik`}
             </span>
           </div>
-          <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2 mt-1">
-            <Building2 className="w-5 h-5 mpcs-accent-text" />
+          <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2 mt-1">
+            <Building2 className="w-4 h-4 sm:w-5 sm:h-5 mpcs-accent-text shrink-0" />
             <span>
               {en
                 ? 'Department Analysis Cards (Click to Focus View)'
@@ -122,10 +122,10 @@ export const DepartmentCardsDeck: React.FC<DepartmentCardsDeckProps> = ({
         </div>
 
         {/* Action Toggle & Search */}
-        <div className="flex items-center gap-2 flex-wrap self-start sm:self-auto">
+        <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
           {/* Quick Search */}
           {!isDeptUser && (
-            <div className="relative w-40 sm:w-48">
+            <div className="relative flex-1 min-w-0 sm:flex-none sm:w-48">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
               <input
                 type="text"
@@ -140,7 +140,7 @@ export const DepartmentCardsDeck: React.FC<DepartmentCardsDeckProps> = ({
           <button
             type="button"
             onClick={() => setIsExpanded(!isExpanded)}
-            className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
             title={
               en
                 ? isExpanded
@@ -159,11 +159,11 @@ export const DepartmentCardsDeck: React.FC<DepartmentCardsDeckProps> = ({
       {isExpanded && (
         <>
           {/* Filter Pills */}
-          <div className="flex items-center gap-2 flex-wrap text-xs">
+          <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap text-[11px] sm:text-xs">
             <button
               type="button"
               onClick={() => setStatusFilter('ALL')}
-              className={`px-3 py-1.5 rounded-xl font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`px-2.5 sm:px-3 py-1.5 rounded-xl font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                 statusFilter === 'ALL'
                   ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-xs'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -219,7 +219,7 @@ export const DepartmentCardsDeck: React.FC<DepartmentCardsDeckProps> = ({
               <button
                 type="button"
                 onClick={() => onSelectDept('ALL')}
-                className="ml-auto px-3 py-1.5 rounded-xl text-xs font-bold mpcs-accent-soft border hover:opacity-90 transition-all cursor-pointer flex items-center gap-1"
+                className="sm:ml-auto px-3 py-1.5 rounded-xl text-xs font-bold mpcs-accent-soft border hover:opacity-90 transition-all cursor-pointer flex items-center gap-1"
               >
                 <span>{en ? 'Reset Focus (All)' : 'Reset Fokus (Semua)'}</span>
               </button>

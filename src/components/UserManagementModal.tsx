@@ -401,24 +401,24 @@ export const UserManagementModal: React.FC<UserManagementModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/70 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-white dark:bg-[#0c1220] w-full max-w-6xl max-h-[92vh] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden text-slate-900 dark:text-slate-100">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-900/70 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="bg-white dark:bg-[#0c1220] w-full max-w-6xl max-h-[92dvh] rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden text-slate-900 dark:text-slate-100">
         {/* Header */}
-        <div className="p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-900/40">
-          <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-2xl mpcs-accent-gradient text-white flex items-center justify-center shadow-md">
+        <div className="p-4 sm:p-6 border-b border-slate-100 dark:border-slate-800 flex items-start sm:items-center justify-between gap-2 bg-slate-50/50 dark:bg-slate-900/40 shrink-0">
+          <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
+            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl mpcs-accent-gradient text-white flex items-center justify-center shadow-md shrink-0">
               <Shield className="w-5 h-5" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-lg sm:text-xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <h2 className="text-base sm:text-xl font-black text-slate-900 dark:text-slate-100 tracking-tight leading-snug">
                   Manajemen & Pemeliharaan User & Password Departemen
                 </h2>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase mpcs-accent-soft border">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase mpcs-accent-soft border shrink-0">
                   Admin System
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2 sm:line-clamp-none">
                 Pusat kontrol keamanan akun, pengaturan PIC, reset password, dan distribusi kredensial seluruh departemen operasional PT Ajinomoto Indonesia - PT Ajinex International, Mojokerto Factory
               </p>
             </div>
@@ -427,17 +427,19 @@ export const UserManagementModal: React.FC<UserManagementModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
             aria-label="Tutup"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
+        {/* Scrollable Body (Summary + Filter + User List) */}
+        <div className="flex-1 overflow-y-auto">
         {/* Top Summary & Action Bar */}
-        <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800 bg-white dark:bg-[#0c1220] space-y-4">
+        <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800 bg-white dark:bg-[#0c1220] space-y-3.5 sm:space-y-4">
           {/* Quick Metrics */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
             <div className="p-3 bg-slate-50 dark:bg-slate-900/80 rounded-2xl border border-slate-200/80 dark:border-slate-800">
               <span className="text-[10px] font-bold uppercase text-slate-400 block">Total Departemen</span>
               <div className="flex items-baseline gap-1.5 mt-0.5">
@@ -555,7 +557,7 @@ export const UserManagementModal: React.FC<UserManagementModalProps> = ({
         </div>
 
         {/* User Table & Maintenance List */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3">
+        <div className="p-4 sm:p-6 space-y-3">
           <div className="hidden lg:grid grid-cols-12 gap-3 px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-slate-400 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-100 dark:border-slate-800">
             <div className="col-span-3">Departemen & PIC</div>
             <div className="col-span-3">Email & User ID</div>
@@ -574,7 +576,7 @@ export const UserManagementModal: React.FC<UserManagementModalProps> = ({
                 className="p-4 rounded-2xl bg-white dark:bg-[#0c1220] border border-slate-200 dark:border-slate-800/90 hover:border-red-500/50 dark:hover:border-red-500/50 transition-all shadow-xs space-y-3 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-3 lg:items-center"
               >
                 {/* Column 1: Dept & PIC */}
-                <div className="lg:col-span-3 flex items-start gap-3">
+                <div className="lg:col-span-3 flex items-start gap-3 min-w-0">
                   <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 text-white flex-shrink-0 flex items-center justify-center font-mono font-bold text-xs border border-slate-700 shadow-xs">
                     {u.deptId}
                   </div>
@@ -597,7 +599,7 @@ export const UserManagementModal: React.FC<UserManagementModalProps> = ({
                     </div>
                     <div className="text-[11px] text-slate-600 dark:text-slate-400 truncate mt-0.5 font-medium flex items-center gap-1">
                       <UserCheck className="w-3 h-3 text-slate-400 flex-shrink-0" />
-                      <span>{u.nama}</span>
+                      <span className="truncate">{u.nama}</span>
                     </div>
                     {u.title && (
                       <div className="text-[10px] text-slate-400 truncate mt-0.5">
@@ -608,15 +610,15 @@ export const UserManagementModal: React.FC<UserManagementModalProps> = ({
                 </div>
 
                 {/* Column 2: Email & Phone */}
-                <div className="lg:col-span-3 text-xs space-y-1">
-                  <div className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 font-mono text-[11px] truncate">
+                <div className="lg:col-span-3 text-xs space-y-1 min-w-0">
+                  <div className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 font-mono text-[11px] min-w-0">
                     <Mail className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
-                    <span>{u.email || u.userId}</span>
+                    <span className="truncate">{u.email || u.userId}</span>
                   </div>
                   {u.phone && (
                     <div className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 text-[11px]">
                       <Phone className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
-                      <span>{u.phone}</span>
+                      <span className="truncate">{u.phone}</span>
                     </div>
                   )}
                 </div>
@@ -668,7 +670,7 @@ export const UserManagementModal: React.FC<UserManagementModalProps> = ({
                 </div>
 
                 {/* Column 4: Admin Maintenance Actions */}
-                <div className="lg:col-span-3 flex items-center justify-end gap-1.5 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100 dark:border-slate-800">
+                <div className="lg:col-span-3 flex flex-wrap items-center justify-end gap-1.5 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100 dark:border-slate-800">
                   <button
                     type="button"
                     onClick={() => handleStartChangePassword(u)}
@@ -699,17 +701,18 @@ export const UserManagementModal: React.FC<UserManagementModalProps> = ({
             </div>
           )}
         </div>
+        </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/40 flex items-center justify-between text-xs text-slate-500">
-          <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+        <div className="p-3.5 sm:p-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/40 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 text-xs text-slate-500 shrink-0">
+          <div className="flex items-center gap-2 min-w-0">
+            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
             <span>Seluruh perubahan password langsung aktif dan dicatat dalam audit trail sistem.</span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 text-white rounded-xl font-bold transition-colors cursor-pointer"
+            className="w-full sm:w-auto px-5 py-2 bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 text-white rounded-xl font-bold transition-colors cursor-pointer text-center shrink-0"
           >
             Tutup Panel
           </button>
@@ -718,8 +721,8 @@ export const UserManagementModal: React.FC<UserManagementModalProps> = ({
 
       {/* Sub-Modal: Ganti Password Departemen */}
       {passwordModalUser && (
-        <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in">
-          <div className="bg-white dark:bg-[#0f172a] w-full max-w-md rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl p-6 space-y-4">
+        <div className="fixed inset-0 z-60 flex items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-xs animate-in fade-in">
+          <div className="bg-white dark:bg-[#0f172a] w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl p-4 sm:p-6 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 rounded-xl bg-red-50 dark:bg-red-950 text-red-600">
@@ -814,8 +817,8 @@ export const UserManagementModal: React.FC<UserManagementModalProps> = ({
 
       {/* Sub-Modal: Edit Profil PIC */}
       {editingUser && (
-        <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in">
-          <div className="bg-white dark:bg-[#0f172a] w-full max-w-md rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl p-6 space-y-4">
+        <div className="fixed inset-0 z-60 flex items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-xs animate-in fade-in">
+          <div className="bg-white dark:bg-[#0f172a] w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl p-4 sm:p-6 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600">
@@ -906,14 +909,14 @@ export const UserManagementModal: React.FC<UserManagementModalProps> = ({
 
       {/* Sub-Modal: Tambah Akun Baru */}
       {isAddUserOpen && (
-        <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in">
-          <div className="bg-white dark:bg-[#0f172a] w-full max-w-md rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl p-6 space-y-4">
+        <div className="fixed inset-0 z-60 flex items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-xs animate-in fade-in">
+          <div className="bg-white dark:bg-[#0f172a] w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl p-4 sm:p-6 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-              <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl mpcs-accent-soft">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="p-2 rounded-xl mpcs-accent-soft shrink-0">
                   <Plus className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h3 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">
                     Tambah Akun Pengguna / Departemen
                   </h3>
@@ -925,14 +928,14 @@ export const UserManagementModal: React.FC<UserManagementModalProps> = ({
               <button
                 type="button"
                 onClick={() => setIsAddUserOpen(false)}
-                className="text-slate-400 hover:text-slate-600 p-1"
+                className="text-slate-400 hover:text-slate-600 p-1 shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleCreateNewUser} className="space-y-3 text-xs">
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
                   <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Kode Departemen</label>
                   <input

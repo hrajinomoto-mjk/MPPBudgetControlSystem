@@ -421,102 +421,102 @@ export const AuditLogView: React.FC<AuditLogViewProps> = ({ logs = [], user }) =
       </motion.div>
 
       {/* 2. Top Metric Analytics KPI Cards */}
-      <motion.div variants={staggerItemVariants} className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <motion.div variants={staggerItemVariants} className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
         {/* Metric 1: Total Events */}
-        <div className="bg-white dark:bg-[#0c1220] p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs relative overflow-hidden group">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+        <div className="bg-white dark:bg-[#0c1220] p-3 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs relative overflow-hidden group min-w-0">
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="text-[10.5px] sm:text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">
               {en ? 'Total Log Events' : 'Total Log Event'}
             </span>
-            <div className="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center border border-indigo-100 dark:border-indigo-900/50">
-              <ScrollText className="w-4 h-4" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center border border-indigo-100 dark:border-indigo-900/50 shrink-0">
+              <ScrollText className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100">
+          <div className="mt-2 flex items-baseline flex-wrap gap-x-2 gap-y-0.5">
+            <span className="text-xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100 tabular-nums">
               {metrics.total.toLocaleString()}
             </span>
             <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">
               {en ? `+${metrics.todayCount} Today` : `+${metrics.todayCount} Hari Ini`}
             </span>
           </div>
-          <div className="mt-1 text-[11px] text-slate-400 flex items-center gap-1">
-            <Activity className="w-3 h-3 text-indigo-500" />
-            <span>{en ? 'Recorded in local & cloud storage' : 'Tercatat pada local & cloud storage'}</span>
+          <div className="mt-1 text-[10.5px] sm:text-[11px] text-slate-400 flex items-center gap-1 min-w-0">
+            <Activity className="w-3 h-3 text-indigo-500 shrink-0" />
+            <span className="truncate">{en ? 'Recorded in local & cloud storage' : 'Tercatat pada local & cloud storage'}</span>
           </div>
         </div>
 
         {/* Metric 2: Authentication & Sessions */}
-        <div className="bg-white dark:bg-[#0c1220] p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs relative overflow-hidden group">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+        <div className="bg-white dark:bg-[#0c1220] p-3 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs relative overflow-hidden group min-w-0">
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="text-[10.5px] sm:text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">
               {en ? 'Authentication & Sessions' : 'Otentikasi & Sesi'}
             </span>
-            <div className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-100 dark:border-emerald-900/50">
-              <ShieldCheck className="w-4 h-4" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-100 dark:border-emerald-900/50 shrink-0">
+              <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">
+          <div className="mt-2 flex items-baseline flex-wrap gap-x-2 gap-y-0.5">
+            <span className="text-xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">
               {metrics.authCount.toLocaleString()}
             </span>
             <span className="text-[11px] text-slate-400 font-medium">
               {en ? 'Login/Logout Events' : 'Event Login/Logout'}
             </span>
           </div>
-          <div className="mt-1 text-[11px] text-slate-400 flex items-center gap-1">
-            <UserIcon className="w-3 h-3 text-emerald-500" />
-            <span>
+          <div className="mt-1 text-[10.5px] sm:text-[11px] text-slate-400 flex items-center gap-1 min-w-0">
+            <UserIcon className="w-3 h-3 text-emerald-500 shrink-0" />
+            <span className="truncate">
               {en ? `${metrics.uniqueUsers} Verified Actors` : `${metrics.uniqueUsers} Aktor Terverifikasi`}
             </span>
           </div>
         </div>
 
         {/* Metric 3: Data Mutations */}
-        <div className="bg-white dark:bg-[#0c1220] p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs relative overflow-hidden group">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+        <div className="bg-white dark:bg-[#0c1220] p-3 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs relative overflow-hidden group min-w-0">
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="text-[10.5px] sm:text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">
               {en ? 'Data Mutations' : 'Mutasi Data'}
             </span>
-            <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-100 dark:border-blue-900/50">
-              <Edit3 className="w-4 h-4" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-100 dark:border-blue-900/50 shrink-0">
+              <Edit3 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-400">
+          <div className="mt-2 flex items-baseline flex-wrap gap-x-2 gap-y-0.5">
+            <span className="text-xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-400 tabular-nums">
               {metrics.dataCount.toLocaleString()}
             </span>
             <span className="text-[11px] text-blue-600 dark:text-blue-400 font-bold">
               {en ? 'Data Modifications' : 'Modifikasi Data'}
             </span>
           </div>
-          <div className="mt-1 text-[11px] text-slate-400 flex items-center gap-1">
-            <FileSpreadsheet className="w-3 h-3 text-blue-500" />
-            <span>Plan, Actual, Import &amp; Update</span>
+          <div className="mt-1 text-[10.5px] sm:text-[11px] text-slate-400 flex items-center gap-1 min-w-0">
+            <FileSpreadsheet className="w-3 h-3 text-blue-500 shrink-0" />
+            <span className="truncate">Plan, Actual, Import &amp; Update</span>
           </div>
         </div>
 
         {/* Metric 4: Governance & Approvals */}
-        <div className="bg-white dark:bg-[#0c1220] p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs relative overflow-hidden group">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+        <div className="bg-white dark:bg-[#0c1220] p-3 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs relative overflow-hidden group min-w-0">
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="text-[10.5px] sm:text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">
               {en ? 'Governance & Review' : 'Governance & Reviu'}
             </span>
-            <div className="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center border border-amber-100 dark:border-amber-900/50">
-              <CheckCircle2 className="w-4 h-4" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center border border-amber-100 dark:border-amber-900/50 shrink-0">
+              <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400">
+          <div className="mt-2 flex items-baseline flex-wrap gap-x-2 gap-y-0.5">
+            <span className="text-xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums">
               {(metrics.approvalCount + metrics.exportSyncCount).toLocaleString()}
             </span>
             <span className="text-[11px] text-amber-600 dark:text-amber-400 font-bold">
               {en ? 'Review & Sync' : 'Reviu & Sync'}
             </span>
           </div>
-          <div className="mt-1 text-[11px] text-slate-400 flex items-center gap-1">
-            <Shield className="w-3 h-3 text-amber-500" />
-            <span>{en ? '100% Encrypted Integrity' : 'Integritas Terenkripsi 100%'}</span>
+          <div className="mt-1 text-[10.5px] sm:text-[11px] text-slate-400 flex items-center gap-1 min-w-0">
+            <Shield className="w-3 h-3 text-amber-500 shrink-0" />
+            <span className="truncate">{en ? '100% Encrypted Integrity' : 'Integritas Terenkripsi 100%'}</span>
           </div>
         </div>
       </motion.div>
@@ -524,11 +524,11 @@ export const AuditLogView: React.FC<AuditLogViewProps> = ({ logs = [], user }) =
       {/* 3. Activity Distribution Ribbon & Security Compliance Bar */}
       <motion.div
         variants={staggerItemVariants}
-        className="bg-white dark:bg-[#0c1220] p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-2.5"
+        className="bg-white dark:bg-[#0c1220] p-3.5 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-2.5"
       >
-        <div className="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-300">
+        <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">
           <div className="flex items-center gap-2">
-            <Layers className="w-3.5 h-3.5 text-indigo-500" />
+            <Layers className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
             <span>
               {en ? 'System Activity Distribution & Spectrum' : 'Distribusi & Spektrum Aktivitas Sistem'}
             </span>
@@ -861,7 +861,7 @@ export const AuditLogView: React.FC<AuditLogViewProps> = ({ logs = [], user }) =
         </div>
 
         {/* Filter Feedback & Quick Reset Bar */}
-        <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-100 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
           <div className="flex items-center gap-2">
             <span className="font-semibold text-slate-800 dark:text-slate-200">
               {en
@@ -912,14 +912,14 @@ export const AuditLogView: React.FC<AuditLogViewProps> = ({ logs = [], user }) =
           <table className="w-full text-xs text-left">
             <thead className="mpcs-table-head text-white font-bold select-none">
               <tr>
-                <th className="py-3 px-3.5 w-12 text-center text-white/80 font-mono">No</th>
-                <th className="py-3 px-3.5 w-44">{en ? 'Time & Timestamp' : 'Waktu & Timestamp'}</th>
-                <th className="py-3 px-3.5 w-56">{en ? 'User / Operator' : 'Pengguna / Operator'}</th>
-                <th className="py-3 px-3.5 w-48">{en ? 'Category & Action' : 'Kategori & Jenis Aksi'}</th>
-                <th className="py-3 px-3.5 w-44">{en ? 'Related Department' : 'Departemen Terkait'}</th>
-                <th className="py-3 px-3.5">{en ? 'Change Details & Payload' : 'Detail Perubahan & Payload'}</th>
-                <th className="py-3 px-3.5 w-24 text-center">{en ? 'Integrity' : 'Integritas'}</th>
-                <th className="py-3 px-3.5 w-20 text-center">{en ? 'Action' : 'Aksi'}</th>
+                <th className="py-3 px-3.5 w-12 text-center text-white/80 font-mono whitespace-nowrap">No</th>
+                <th className="py-3 px-3.5 w-44 whitespace-nowrap">{en ? 'Time & Timestamp' : 'Waktu & Timestamp'}</th>
+                <th className="py-3 px-3.5 w-56 whitespace-nowrap">{en ? 'User / Operator' : 'Pengguna / Operator'}</th>
+                <th className="py-3 px-3.5 w-48 whitespace-nowrap">{en ? 'Category & Action' : 'Kategori & Jenis Aksi'}</th>
+                <th className="py-3 px-3.5 w-44 whitespace-nowrap">{en ? 'Related Department' : 'Departemen Terkait'}</th>
+                <th className="py-3 px-3.5 whitespace-nowrap">{en ? 'Change Details & Payload' : 'Detail Perubahan & Payload'}</th>
+                <th className="py-3 px-3.5 w-24 text-center whitespace-nowrap">{en ? 'Integrity' : 'Integritas'}</th>
+                <th className="py-3 px-3.5 w-20 text-center whitespace-nowrap">{en ? 'Action' : 'Aksi'}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 bg-white dark:bg-[#0c1220]">
@@ -1162,32 +1162,32 @@ export const AuditLogView: React.FC<AuditLogViewProps> = ({ logs = [], user }) =
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              className="bg-white dark:bg-[#0c1220] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-xl overflow-hidden"
+              className="bg-white dark:bg-[#0c1220] rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-xl max-h-[90dvh] flex flex-col overflow-hidden"
             >
               {/* Modal Header */}
-              <div className="p-5 bg-gradient-to-r from-slate-900 to-slate-800 text-white flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl mpcs-accent-soft border flex items-center justify-center">
+              <div className="p-4 sm:p-5 bg-gradient-to-r from-slate-900 to-slate-800 text-white flex items-center justify-between gap-2 shrink-0">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-xl mpcs-accent-soft border flex items-center justify-center shrink-0">
                     <ScrollText className="w-5 h-5" />
                   </div>
-                  <div>
-                    <h3 className="text-base font-extrabold">Audit Log Record Inspector</h3>
-                    <p className="text-xs text-slate-400 font-mono">ID: {selectedLog.id}</p>
+                  <div className="min-w-0">
+                    <h3 className="text-sm sm:text-base font-extrabold truncate">Audit Log Record Inspector</h3>
+                    <p className="text-xs text-slate-400 font-mono truncate">ID: {selectedLog.id}</p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSelectedLog(null)}
-                  className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors"
+                  className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors shrink-0 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
               {/* Modal Body */}
-              <div className="p-5 space-y-4 max-h-[70vh] overflow-y-auto text-xs">
+              <div className="p-4 sm:p-5 space-y-4 flex-1 overflow-y-auto text-xs">
                 {/* Meta Grid */}
-                <div className="grid grid-cols-2 gap-3 bg-slate-50 dark:bg-slate-900/60 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 dark:bg-slate-900/60 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800">
                   <div>
                     <span className="text-[10px] uppercase font-bold text-slate-400">Timestamp</span>
                     <div className="font-bold text-slate-800 dark:text-slate-200 mt-0.5 font-mono">

@@ -70,7 +70,7 @@ export const AlertModal: React.FC<AlertModalProps> = ({ options, onClose }) => {
   const Icon = styleConfig.icon;
 
   return (
-    <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-[110] flex items-center justify-center p-3 sm:p-4">
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
@@ -78,7 +78,7 @@ export const AlertModal: React.FC<AlertModalProps> = ({ options, onClose }) => {
       />
 
       {/* Dialog Box */}
-      <div className="relative w-full max-w-md bg-white dark:bg-[#0c1424] border border-slate-200 dark:border-slate-800 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.18),0_10px_25px_rgba(0,0,0,0.08)] dark:shadow-[0_25px_60px_rgba(0,0,0,0.7),0_0_35px_rgba(220,38,38,0.08)] ring-1 ring-slate-900/5 dark:ring-white/10 overflow-hidden z-10 animate-in zoom-in-95 duration-200 p-6">
+      <div className="relative w-full max-w-md max-h-[90dvh] overflow-y-auto bg-white dark:bg-[#0c1424] border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.18),0_10px_25px_rgba(0,0,0,0.08)] dark:shadow-[0_25px_60px_rgba(0,0,0,0.7),0_0_35px_rgba(220,38,38,0.08)] ring-1 ring-slate-900/5 dark:ring-white/10 z-10 animate-in zoom-in-95 duration-200 p-5 sm:p-6">
         {/* Close Button */}
         <button
           type="button"

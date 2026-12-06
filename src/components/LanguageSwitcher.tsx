@@ -120,7 +120,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
             type="button"
             onClick={() => setLanguage(code)}
             aria-pressed={active}
-            className={`px-2 py-1 rounded-lg text-[11px] font-bold tracking-wide transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+            className={`px-1.5 sm:px-2 py-1 rounded-lg text-[10.5px] sm:text-[11px] font-bold tracking-wide transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               active
                 ? 'mpcs-accent-gradient text-white shadow-2xs'
                 : isDarkSurface

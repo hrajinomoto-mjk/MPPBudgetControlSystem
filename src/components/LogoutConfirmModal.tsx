@@ -20,7 +20,7 @@ export const LogoutConfirmModal: React.FC<LogoutConfirmModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[120] flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-[120] flex items-center justify-center p-3 sm:p-4">
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm transition-opacity animate-in fade-in duration-200"
@@ -28,29 +28,29 @@ export const LogoutConfirmModal: React.FC<LogoutConfirmModalProps> = ({
       />
 
       {/* Modal Card */}
-      <div className="relative w-full max-w-md mpcs-surface border rounded-3xl shadow-2xl overflow-hidden z-10 animate-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-md max-h-[90dvh] flex flex-col mpcs-surface border rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden z-10 animate-in zoom-in-95 duration-200">
         {/* Top Decorative Header */}
-        <div className="mpcs-accent-gradient p-5 text-white flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-white/20 backdrop-blur-xs text-white">
+        <div className="mpcs-accent-gradient p-4 sm:p-5 text-white flex items-center justify-between gap-2 shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0 flex-1">
+            <div className="p-2 rounded-xl bg-white/20 backdrop-blur-xs text-white shrink-0">
               <LogOut className="w-5 h-5" />
             </div>
-            <div>
-              <h3 className="text-sm font-bold tracking-tight">{t('logout.title')}</h3>
-              <p className="text-[10px] text-white/85 truncate max-w-[240px]">PT Ajinomoto Indonesia - PT Ajinex International, Mojokerto Factory</p>
+            <div className="min-w-0 flex-1">
+              <h3 className="text-sm font-bold tracking-tight truncate">{t('logout.title')}</h3>
+              <p className="text-[10px] text-white/85 truncate">PT Ajinomoto Indonesia - PT Ajinex International, Mojokerto Factory</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-lg text-white/80 hover:text-white hover:bg-white/20 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/20 transition-colors shrink-0 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 space-y-5">
+        <div className="p-4 sm:p-6 space-y-4 sm:space-y-5 overflow-y-auto">
           {/* User Info Capsule */}
           {user && (
             <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 flex items-center gap-3">

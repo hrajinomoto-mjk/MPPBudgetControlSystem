@@ -188,13 +188,13 @@ export const TopOverstaffedLeaderboard: React.FC<TopOverstaffedLeaderboardProps>
       initial={{ opacity: 0, y: 18, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.35 }}
-      className="p-5 rounded-3xl bg-white dark:bg-[#0c1220] border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-md transition-shadow space-y-4"
+      className="p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0c1220] border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-md transition-shadow space-y-4"
       data-no-translate="true"
     >
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider mpcs-accent-soft border">
               <Flame className="w-3 h-3 mpcs-accent-text" />
               Resource Rebalancing
@@ -203,37 +203,37 @@ export const TopOverstaffedLeaderboard: React.FC<TopOverstaffedLeaderboardProps>
               {selectedMonthName} {selectedYear}
             </span>
           </div>
-          <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2 mt-1">
-            <Scale className="w-5 h-5 mpcs-accent-text" />
+          <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2 mt-1">
+            <Scale className="w-4 h-4 sm:w-5 sm:h-5 mpcs-accent-text shrink-0" />
             <span>Top 5 Overstaffed Departments (Surplus Manpower)</span>
           </h3>
         </div>
 
         {/* Sort & Metric Criteria Controls and Minimize Toggle */}
-        <div className="flex items-center gap-2 self-start sm:self-auto">
-          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">
+        <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
+          <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-[11px] sm:text-xs font-semibold flex-1 sm:flex-initial">
             <button
               type="button"
               onClick={() => setSortCriteria('GAP')}
-              className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1 ${
+              className={`flex-1 sm:flex-initial justify-center px-2 sm:px-2.5 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1 whitespace-nowrap ${
                 sortCriteria === 'GAP'
                   ? 'bg-white dark:bg-[#111a2e] text-slate-900 dark:text-white shadow-xs font-bold'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              <Users className="w-3 h-3" />
+              <Users className="w-3 h-3 shrink-0" />
               <span>{language === 'en' ? 'Variance (GAP MP)' : 'Selisih (GAP MP)'}</span>
             </button>
             <button
               type="button"
               onClick={() => setSortCriteria('ACHIEVEMENT')}
-              className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1 ${
+              className={`flex-1 sm:flex-initial justify-center px-2 sm:px-2.5 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1 whitespace-nowrap ${
                 sortCriteria === 'ACHIEVEMENT'
                   ? 'bg-white dark:bg-[#111a2e] text-slate-900 dark:text-white shadow-xs font-bold'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              <TrendingUp className="w-3 h-3" />
+              <TrendingUp className="w-3 h-3 shrink-0" />
               <span>% Achievement</span>
             </button>
           </div>
@@ -241,7 +241,7 @@ export const TopOverstaffedLeaderboard: React.FC<TopOverstaffedLeaderboardProps>
           <button
             type="button"
             onClick={() => setIsExpanded(!isExpanded)}
-            className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer"
+            className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer shrink-0"
             title={
               language === 'en'
                 ? isExpanded
@@ -347,10 +347,10 @@ export const TopOverstaffedLeaderboard: React.FC<TopOverstaffedLeaderboardProps>
                   </div>
 
                   {/* Numbers & Priority Badge */}
-                  <div className="flex items-center gap-3 self-end sm:self-center shrink-0">
+                  <div className="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200/70 dark:border-slate-700/50 shrink-0">
                     {/* Figures Breakdown */}
-                    <div className="text-right font-mono text-xs">
-                      <div className="flex items-center gap-1 justify-end font-bold">
+                    <div className="text-left sm:text-right font-mono text-xs">
+                      <div className="flex items-center gap-1 justify-start sm:justify-end font-bold">
                         <span className="text-slate-600 dark:text-slate-200 text-[11px]">
                           {dept.actual} / {dept.plan}
                         </span>
