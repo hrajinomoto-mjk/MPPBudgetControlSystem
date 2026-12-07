@@ -1,4 +1,5 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Sun, Moon, Palette, Check, ChevronDown } from 'lucide-react';
 import { usePreferences } from '../contexts/AppPreferencesContext';
@@ -23,7 +24,28 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
   const { themeId, theme, themes, isDark: ctxIsDark, setThemeId, toggleLightDark, language, t } =
     usePreferences();
   const [isOpen, setIsOpen] = useState(false);
+  const [menuPos, setMenuPos] = useState<{ top: number; right: number; maxHeight: number }>({
+    top: 60,
+    right: 16,
+    maxHeight: 520,
+  });
   const containerRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  const updateMenuPosition = useCallback(() => {
+    if (!buttonRef.current || typeof window === 'undefined') return;
+    const rect = buttonRef.current.getBoundingClientRect();
+    const spaceBelow = window.innerHeight - rect.bottom - 16;
+    const desiredHeight = Math.min(500, window.innerHeight - 24);
+    const top =
+      spaceBelow >= 260
+        ? rect.bottom + 8
+        : Math.max(12, window.innerHeight - desiredHeight - 12);
+    const right = Math.max(12, window.innerWidth - rect.right);
+    const maxHeight = Math.max(220, window.innerHeight - top - 16);
+    setMenuPos({ top, right, maxHeight });
+  }, []);
 
   const effectiveIsDark = propIsDark !== undefined ? propIsDark : ctxIsDark;
   const handleQuickToggle = () => {
@@ -35,21 +57,30 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
 
   useEffect(() => {
     if (!isOpen) return;
+    updateMenuPosition();
+
     const handleClickOutside = (e: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+      const target = e.target as Node;
+      const insideTrigger = containerRef.current?.contains(target);
+      const insideMenu = menuRef.current?.contains(target);
+      if (!insideTrigger && !insideMenu) {
         setIsOpen(false);
       }
     };
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setIsOpen(false);
     };
+    window.addEventListener('resize', updateMenuPosition);
+    window.addEventListener('scroll', updateMenuPosition, true);
     document.addEventListener('mousedown', handleClickOutside);
     document.addEventListener('keydown', handleKeyDown);
     return () => {
+      window.removeEventListener('resize', updateMenuPosition);
+      window.removeEventListener('scroll', updateMenuPosition, true);
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen]);
+  }, [isOpen, updateMenuPosition]);
 
   if (variant === 'switch') {
     return (
@@ -117,44 +148,24 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
   const lightThemes = themes.filter((item) => item.mode === 'light');
   const darkThemes = themes.filter((item) => item.mode === 'dark');
 
-  return (
-    <div ref={containerRef} className="relative" data-no-translate="true">
-      <motion.button
-        whileHover={{ scale: 1.03 }}
-        whileTap={{ scale: 0.96 }}
-        type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
-        aria-expanded={isOpen}
-        aria-haspopup="menu"
-        title={`${t('theme.pickerTitle')} · ${theme.name[language]}`}
-        className={`flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2.5 py-1.5 rounded-xl border transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
-          darkSurface
-            ? 'bg-slate-800/90 hover:bg-slate-700 border-slate-700 text-slate-200'
-            : 'bg-slate-100/90 dark:bg-slate-800/80 hover:bg-slate-200/80 dark:hover:bg-slate-800 border-slate-200/80 dark:border-slate-700/80 text-slate-700 dark:text-slate-200'
-        } ${className}`}
-      >
-        <span
-          className="hidden min-[360px]:inline-block w-3 h-3 rounded-full ring-2 ring-white/80 dark:ring-slate-900 shrink-0"
-          style={{ backgroundColor: theme.swatches.accent }}
-        />
-        <Palette className="w-3.5 h-3.5 opacity-80 shrink-0" />
-        <ChevronDown
-          className={`w-3 h-3 opacity-60 transition-transform duration-200 hidden sm:block ${
-            isOpen ? 'rotate-180' : ''
-          }`}
-        />
-      </motion.button>
-
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: 8, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 6, scale: 0.96 }}
-            transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            role="menu"
-            className="fixed inset-x-3 top-14 sm:inset-x-auto sm:top-auto sm:absolute sm:right-0 sm:mt-2 w-auto sm:w-[340px] max-w-[360px] mx-auto sm:mx-0 max-h-[82dvh] overflow-y-auto rounded-2xl bg-white dark:bg-[#0f1627] border border-slate-200 dark:border-slate-800 shadow-2xl p-3.5 z-[90] origin-top sm:origin-top-right"
-          >
+  const dropdownContent = (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          ref={menuRef}
+          initial={{ opacity: 0, y: 8, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 6, scale: 0.96 }}
+          transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+          role="menu"
+          data-no-translate="true"
+          style={{
+            top: `${menuPos.top}px`,
+            right: `${menuPos.right}px`,
+            maxHeight: `${menuPos.maxHeight}px`,
+          }}
+          className="fixed w-[min(340px,calc(100vw-24px))] overflow-y-auto rounded-2xl bg-white dark:bg-[#0f1627] border border-slate-200 dark:border-slate-800 shadow-2xl p-3.5 z-[9999] origin-top-right"
+        >
             {/* Header & Quick Light/Dark Switch */}
             <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
               <div className="min-w-0">
@@ -336,6 +347,40 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
           </motion.div>
         )}
       </AnimatePresence>
+  );
+
+  return (
+    <div ref={containerRef} className="relative" data-no-translate="true">
+      <motion.button
+        ref={buttonRef}
+        whileHover={{ scale: 1.03 }}
+        whileTap={{ scale: 0.96 }}
+        type="button"
+        onClick={() => {
+          if (!isOpen) updateMenuPosition();
+          setIsOpen((prev) => !prev);
+        }}
+        aria-expanded={isOpen}
+        aria-haspopup="menu"
+        title={`${t('theme.pickerTitle')} · ${theme.name[language]}`}
+        className={`flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2.5 py-1.5 rounded-xl border transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
+          darkSurface
+            ? 'bg-slate-800/90 hover:bg-slate-700 border-slate-700 text-slate-200'
+            : 'bg-slate-100/90 dark:bg-slate-800/80 hover:bg-slate-200/80 dark:hover:bg-slate-800 border-slate-200/80 dark:border-slate-700/80 text-slate-700 dark:text-slate-200'
+        } ${className}`}
+      >
+        <span
+          className="hidden min-[360px]:inline-block w-3 h-3 rounded-full ring-2 ring-white/80 dark:ring-slate-900 shrink-0"
+          style={{ backgroundColor: theme.swatches.accent }}
+        />
+        <Palette className="w-3.5 h-3.5 opacity-80 shrink-0" />
+        <ChevronDown
+          className={`w-3 h-3 opacity-60 transition-transform duration-200 hidden sm:block ${
+            isOpen ? 'rotate-180' : ''
+          }`}
+        />
+      </motion.button>
+      {typeof document !== 'undefined' ? createPortal(dropdownContent, document.body) : null}
     </div>
   );
 };

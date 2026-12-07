@@ -399,6 +399,16 @@
   opacity: 0.72;
 }
 
+/* Keep Login dark inputs crisp even when browser autofill injects light background */
+.login-dark-input:-webkit-autofill,
+.login-dark-input:-webkit-autofill:hover,
+.login-dark-input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #1e293b inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 /* Ensure subtle opacity helpers on dark text never fade below comfortable readability */
 .dark .opacity-75 {
   opacity: 0.9;

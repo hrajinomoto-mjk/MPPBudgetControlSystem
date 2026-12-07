@@ -239,7 +239,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
         <InteractiveAnimatedBackground variant="dark-form" isDark={true} className="absolute inset-0 z-0" />
 
         {/* Top Navbar in Form Column */}
-        <div className="relative z-10 flex items-center justify-between gap-2 pb-4">
+        <div className="relative z-30 flex items-center justify-between gap-2 pb-4">
           {onNavigateToLanding ? (
             <button
               type="button"
@@ -336,7 +336,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder={t('login.identifierPlaceholder')}
-                  className="w-full pl-10 pr-3 py-2.5 bg-slate-800/80 border border-slate-700 focus:border-[var(--mpcs-accent)] rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[var(--mpcs-accent)]/25 text-xs font-medium transition-all"
+                  className="login-dark-input w-full pl-10 pr-3 py-2.5 bg-slate-800/80 border border-slate-700 focus:border-[var(--mpcs-accent)] rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[var(--mpcs-accent)]/25 text-xs font-medium transition-all"
                 />
               </div>
             </div>
@@ -356,7 +356,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder={t('login.passwordPlaceholder')}
-                  className="w-full pl-10 pr-10 py-2.5 bg-slate-800/80 border border-slate-700 focus:border-[var(--mpcs-accent)] rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[var(--mpcs-accent)]/25 text-xs font-medium transition-all"
+                  className="login-dark-input w-full pl-10 pr-10 py-2.5 bg-slate-800/80 border border-slate-700 focus:border-[var(--mpcs-accent)] rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[var(--mpcs-accent)]/25 text-xs font-medium transition-all"
                 />
                 <button
                   type="button"
