@@ -25,6 +25,7 @@ import { User } from '../types';
 import { SessionExitNotice } from '../utils/sessionSecurity';
 import { ThemeToggle } from './ThemeToggle';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { InteractiveAnimatedBackground } from './InteractiveAnimatedBackground';
 import { usePreferences } from '../contexts/AppPreferencesContext';
 
 interface LoginViewProps {
@@ -126,9 +127,8 @@ export const LoginView: React.FC<LoginViewProps> = ({
     <div className="min-h-screen overflow-x-clip bg-slate-900 dark:bg-[#070b14] flex flex-col lg:flex-row font-sans text-slate-100 transition-colors duration-300">
       {/* 1. Left Showcase Column (Desktop Visual & Corporate Branding) */}
       <div className="lg:w-5/12 xl:w-1/2 relative mpcs-hero-gradient p-5 sm:p-10 lg:p-12 flex flex-col justify-between overflow-hidden border-b lg:border-b-0 lg:border-r border-white/10">
-        {/* Ambient Glows */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-red-500/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
+        {/* Interactive Moving Particle Network & Ambient Glows */}
+        <InteractiveAnimatedBackground variant="hero" isDark={true} className="absolute inset-0 z-0" />
 
         {/* Top Branding */}
         <div className="relative z-10 space-y-5 sm:space-y-6">
@@ -234,9 +234,12 @@ export const LoginView: React.FC<LoginViewProps> = ({
       </div>
 
       {/* 2. Right Form Column (Clean, Secure Enterprise Auth) */}
-      <div className="lg:w-7/12 xl:w-1/2 flex-1 p-5 sm:p-10 lg:p-14 flex flex-col justify-between relative bg-slate-900 dark:bg-[#070b14] overflow-y-auto">
+      <div className="lg:w-7/12 xl:w-1/2 flex-1 p-5 sm:p-10 lg:p-14 flex flex-col justify-between relative bg-slate-900 dark:bg-[#070b14] overflow-hidden overflow-y-auto">
+        {/* Interactive Subtle Constellation Background */}
+        <InteractiveAnimatedBackground variant="dark-form" isDark={true} className="absolute inset-0 z-0" />
+
         {/* Top Navbar in Form Column */}
-        <div className="flex items-center justify-between gap-2 pb-4">
+        <div className="relative z-10 flex items-center justify-between gap-2 pb-4">
           {onNavigateToLanding ? (
             <button
               type="button"
@@ -273,7 +276,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
         </div>
 
         {/* Center Login Box */}
-        <div className="max-w-md w-full mx-auto space-y-6 my-auto">
+        <div className="relative z-10 max-w-md w-full mx-auto space-y-6 my-auto">
           {/* Header text */}
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider mpcs-accent-text mb-1">
@@ -402,7 +405,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
         </div>
 
         {/* Security Footer */}
-        <div className="flex items-center justify-center gap-2 text-[11px] text-slate-300 pt-4 border-t border-slate-800/70">
+        <div className="relative z-10 flex items-center justify-center gap-2 text-[11px] text-slate-300 pt-4 border-t border-slate-800/70">
           <ShieldCheck className="w-4 h-4 text-slate-300" />
           <span>{t('login.securityFooter')}</span>
         </div>

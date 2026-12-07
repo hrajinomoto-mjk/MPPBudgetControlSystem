@@ -26,8 +26,10 @@ import {
   PackageCheck,
   Share2,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import { ThemeToggle } from './ThemeToggle';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { InteractiveAnimatedBackground } from './InteractiveAnimatedBackground';
 import { usePreferences } from '../contexts/AppPreferencesContext';
 import { getDashboardData, initializeStorage } from '../utils/storage';
 import { getCurrentFiscalMonth, fiscalToCalendarMonth } from '../utils/fiscal';
@@ -346,7 +348,10 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
   ];
 
   return (
-    <div className="min-h-screen overflow-x-clip mpcs-canvas text-slate-900 dark:text-slate-100 font-sans transition-colors duration-300">
+    <div className="relative min-h-screen overflow-x-clip mpcs-canvas text-slate-900 dark:text-slate-100 font-sans transition-colors duration-300">
+      {/* Interactive Animated Background Layer */}
+      <InteractiveAnimatedBackground variant="landing" isDark={isDark} className="fixed inset-0 z-0" />
+
       {/* 1. Header / Navigation Bar */}
       <header className="sticky top-0 z-40 mpcs-header backdrop-blur-md border-b transition-colors">
         <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-4">
@@ -445,17 +450,25 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
       </header>
 
       {/* 2. Hero Section */}
-      <section className="relative overflow-hidden pt-12 pb-20 lg:pt-16 lg:pb-24">
-        {/* Background Gradients */}
-        <div
+      <section className="relative z-10 overflow-hidden pt-12 pb-20 lg:pt-16 lg:pb-24">
+        {/* Background Gradients (Subtle Living Drift) */}
+        <motion.div
+          animate={{ opacity: [0.14, 0.22, 0.14], scale: [1, 1.05, 1] }}
+          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
           className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 pointer-events-none blur-3xl opacity-15"
           style={{ background: 'radial-gradient(ellipse at top, var(--mpcs-accent), transparent 70%)' }}
         />
-        <div
+        <motion.div
+          animate={{ x: [0, 24, 0], y: [0, -18, 0] }}
+          transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
           className="absolute top-1/3 -left-32 w-80 h-80 rounded-full blur-[100px] pointer-events-none opacity-15"
           style={{ backgroundColor: 'var(--mpcs-accent)' }}
         />
-        <div className="absolute top-1/4 -right-32 w-80 h-80 bg-blue-600/10 rounded-full blur-[100px] pointer-events-none" />
+        <motion.div
+          animate={{ x: [0, -24, 0], y: [0, 18, 0] }}
+          transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute top-1/4 -right-32 w-80 h-80 bg-blue-600/10 rounded-full blur-[100px] pointer-events-none"
+        />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -663,7 +676,7 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
       </section>
 
       {/* 3. Operational Highlights Strip */}
-      <section className="bg-white dark:bg-[#0a0f1d] border-y border-slate-200 dark:border-slate-800 py-8">
+      <section className="relative z-10 bg-white dark:bg-[#0a0f1d] border-y border-slate-200 dark:border-slate-800 py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <div className="space-y-1">
@@ -691,7 +704,7 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
       </section>
 
       {/* 4. Core Features Grid */}
-      <section id="fitur" className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="fitur" className="relative z-10 py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-12">
           <span className="text-xs font-bold text-red-600 dark:text-red-400 uppercase tracking-widest">
             KAPABILITAS ENTERPRISE
@@ -780,7 +793,7 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
       </section>
 
       {/* 5. Concise Operational Pillars Section */}
-      <section id="cakupan" className="py-16 bg-slate-100 dark:bg-[#0a0f1e] border-y border-slate-200 dark:border-slate-800">
+      <section id="cakupan" className="relative z-10 py-16 bg-slate-100 dark:bg-[#0a0f1e] border-y border-slate-200 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="text-center max-w-3xl mx-auto space-y-2">
             <span className="text-xs font-bold text-red-600 dark:text-red-400 uppercase tracking-widest">
@@ -841,7 +854,7 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
       </section>
 
       {/* 6. Workflow Process Section */}
-      <section id="workflow" className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <section id="workflow" className="relative z-10 py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <span className="text-xs font-bold mpcs-accent-text uppercase tracking-widest">
             STANDAR OPERASIONAL PROSEDUR (SOP)
@@ -894,8 +907,9 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
       </section>
 
       {/* 7. ASV & Quality Standards Section */}
-      <section id="asv" className="py-16 mpcs-hero-gradient text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="asv" className="relative z-10 overflow-hidden py-16 mpcs-hero-gradient text-white">
+        <InteractiveAnimatedBackground variant="hero" isDark={true} showAmbientOrbs={false} className="absolute inset-0 z-0 opacity-65" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
               <span className="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-bold uppercase tracking-wider backdrop-blur-xs">
@@ -942,7 +956,7 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
       </section>
 
       {/* 8. FAQ Section */}
-      <section id="faq" className="py-16 bg-slate-100 dark:bg-[#0a0f1e] border-t border-slate-200 dark:border-slate-800">
+      <section id="faq" className="relative z-10 py-16 bg-slate-100 dark:bg-[#0a0f1e] border-t border-slate-200 dark:border-slate-800">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="text-center space-y-2">
             <span className="text-xs font-bold mpcs-accent-text uppercase tracking-widest">
@@ -984,7 +998,7 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
       </section>
 
       {/* 9. Footer */}
-      <footer className="bg-white dark:bg-[#070b14] border-t border-slate-200 dark:border-slate-800 py-12 text-xs text-slate-500 dark:text-slate-400">
+      <footer className="relative z-10 bg-white dark:bg-[#070b14] border-t border-slate-200 dark:border-slate-800 py-12 text-xs text-slate-500 dark:text-slate-400">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-3">
